@@ -105,7 +105,6 @@
     border: 2px solid var(--line); flex-shrink: 0; background: var(--surface);
   }
   [data-theme="dark"] .avatar { border-color: var(--accent); }
-  video.avatar { display: block; object-position: 50% 50%; }
   h1 { font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 700; letter-spacing: -.02em; }
   .role { margin: 4px 0 6px; color: var(--muted); }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
@@ -225,11 +224,7 @@
 
   <main>
     <div class="hero">
-      <video class="avatar" id="avatar-video" autoplay muted loop playsinline preload="auto" poster="./assets/images/profile_loop_poster.jpg" width="96" height="96" aria-label="Portrait of Ameer Suhail">
-        <source src="./assets/videos/profile_loop.webm" type="video/webm" />
-        <source src="./assets/videos/profile_loop.mp4" type="video/mp4" />
-        <img class="avatar" src="./assets/images/profile_pic.jpg" alt="Portrait of Ameer Suhail" width="96" height="96" />
-      </video>
+      <img class="avatar" src="./assets/images/profile_avatar.jpg" alt="Portrait of Ameer Suhail" width="96" height="96" fetchpriority="high" />
       <div>
         <h1>Ameer Suhail</h1>
         <p class="role">Senior Cloud &amp; DevSecOps Architect</p>
@@ -471,17 +466,6 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-<script>
-  /* Respect reduced-motion: keep the avatar still on the poster frame */
-  (function () {
-    var v = document.getElementById('avatar-video');
-    if (!v || !window.matchMedia) return;
-    var mq = matchMedia('(prefers-reduced-motion: reduce)');
-    function apply() { try { if (mq.matches) { v.pause(); v.currentTime = 0; } else { v.play(); } } catch (e) {} }
-    apply();
-    if (mq.addEventListener) mq.addEventListener('change', apply);
-  })();
 </script>
 </body>
 </html>
