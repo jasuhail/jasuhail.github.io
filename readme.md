@@ -2,7 +2,7 @@
 
 Personal portfolio of **Ameer Suhail**, Senior Cloud & DevSecOps Architect (Azure & AWS | Kubernetes, Terraform, GitOps and Platform Engineering).
 
-🔗 Live site: https://jasuhail.github.io/
+🔗 Live site: https://ameer.zeenaf.com/
 
 ## Stack
 
