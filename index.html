@@ -160,6 +160,8 @@
   .job .co span { display: block; color: var(--muted); }
   .job .when { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); }
   .job .intro { margin: 0 0 12px; color: var(--text-2); }
+  .job > div > h4:first-child, .job .intro + h4 { margin-top: 16px; }
+  .job > div > ul:first-child { margin-top: 0; }
   .job ul { margin: 0; padding-left: 18px; color: var(--text-2); }
   .job li { margin-bottom: 8px; }
   .job li::marker { color: var(--muted); }
@@ -170,7 +172,7 @@
   summary::before { content: "Show more"; }
   details[open] summary::before { content: "Show less"; }
   summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-  details h4 { margin: 24px 0 8px; font-size: 14px; font-weight: 500; color: var(--text); }
+  .job h4 { margin: 24px 0 8px; font-size: 14px; font-weight: 500; color: var(--text); }
 
   /* Certifications and education */
   .rows { list-style: none; margin: 0; padding: 0; }
@@ -249,7 +251,7 @@
       <div>
         <div class="who">
           <img class="avatar" src="./assets/images/profile_pic.jpg" alt="Portrait of Ameer Suhail" width="48" height="48" fetchpriority="high" />
-          <span class="status">India<br />Open to international roles (visa sponsorship required)</span>
+          <span class="status">India<br />Relocation with visa sponsorship</span>
         </div>
         <h1>Ameer Suhail</h1>
         <p class="role">Senior Cloud &amp; DevSecOps Architect | Azure &amp; AWS<span>Cloud Security, Kubernetes, Terraform, GitOps and Platform Engineering</span></p>
@@ -328,121 +330,27 @@
       <div class="sec-head"><h2 id="h-work">Experience</h2></div>
       <div class="jobs">
       <article class="job">
-        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>Senior Technical Lead, DevSecOps Engineering</h3><span class="co">HCL Tech, Chennai<span>Client: global reinsurance company (APAC and EMEA)</span></span><span class="when num">Nov 2024 – Present</span></div></div>
+        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>Senior Technical Lead, DevSecOps Engineering</h3><span class="co">HCL Tech, Chennai, India</span><span class="when num">Nov 2024 – Present</span></div></div>
         <div>
-        <p class="intro">Technical lead for the architecture and delivery of DevSecOps, cloud security, cloud platform and MLOps work on enterprise Azure programs spanning data engineering, AI/LLM services and multi-environment application platforms.</p>
-        <ul>
-          <li>Led and mentored a cross-functional team of 15 DevOps engineers, developers and QA engineers supporting 11 application teams, coordinating with 20 additional regional stakeholders across the US, Canada, EMEA and APAC on technical design, security approvals, release planning and production cutovers across four environments.</li>
-          <li>Accelerated ML delivery cycles by 40% and improved platform reliability by designing, deploying and administering scalable MLOps infrastructure on Azure Kubernetes Service, with Argo CD-based GitOps, Datadog observability and reusable Kustomize manifests for cluster administration, workload deployments, namespaces, application environments and private endpoint configurations.</li>
-          <li>Set up AWS and Azure landing zones: an AWS Organizations hierarchy from the root account to OUs per business unit and environment, and the matching Azure hierarchy of management groups per business unit and environment subscriptions.</li>
-          <li>Designed private-only Azure networking for internal applications: closed web apps and back-end services inside VNets with private endpoints, restricting access to the internal corporate network.</li>
-          <li>Implemented encryption at rest with customer-managed keys in Azure Key Vault, keeping key control and rotation with the client.</li>
-          <li>Improved MTTR by 35% by establishing a centralized monitoring framework with Azure Monitor and AWS CloudWatch dashboards and alerts.</li>
-        </ul>
-        <details>
-          <summary></summary>
-          <h4>Architecture and Platform</h4>
-          <ul>
-            <li>Architected an end-to-end Azure data platform with Terraform that met security governance requirements and prevented data exfiltration: data from SCCM, Visual Studio, ServiceNow and antivirus consoles flows through Azure Data Factory into a Storage Account over a VNet-isolated path (public and private Azure Integration Runtimes), then a two-stage SQL Server ETL into Power BI.</li>
-            <li>Designed a Databricks big-data architecture with isolated LAB/PRP and UAT/PRD environments for the business-built insurance pricing model (Python code in Databricks), enforcing code vulnerability and quality scanning to standardize deployments and strengthen compliance.</li>
-            <li>Improved data transformation throughput by 40% by building Medallion Architecture pipelines (bronze, silver, gold) with Databricks jobs triggered from Azure DevOps CI/CD, automating ETL workflows.</li>
-          </ul>
-          <h4>Security and Governance</h4>
-          <ul>
-            <li>Implemented and maintained security controls in ISO 27001 and SOC 2-audited banking and insurance environments.</li>
-            <li>Secured all external-facing applications behind Azure Front Door with WAF policies (managed rule set 2.2) and DDoS protection, tuning rules and verifying coverage in production.</li>
-            <li>Removed public exposure of back-end services by enforcing zero-trust access and DNS security with Microsoft Entra ID, RBAC and least privilege, Private Link, private endpoints and Private DNS zones.</li>
-            <li>Implemented policy-as-code governance for cloud FinOps and security using Azure Policy, AWS Service Control Policies and Google Cloud Organization Policy, restricting oversized non-production compute, enforcing guardrails across subscriptions and accounts, and controlling cloud costs.</li>
-            <li>Embedded security scanning in CI/CD pipelines: Fortify (SAST), JFrog Xray (SCA and container image scanning), Teamscale (code quality), tfsec (Terraform security checks) and secret scanning, with approval-gated releases; hardened containers on AKS, EKS and GKE with non-root images and only required ports open via Kustomize.</li>
-            <li>Managed application secrets, keys and certificates in Azure Key Vault, with RBAC and private endpoint access.</li>
-            <li>Integrated Azure Key Vault with Azure DevOps pipelines to remove hard-coded secrets from code and variable groups.</li>
-            <li>Ran end-to-end vulnerability management, triaging scanner and Defender for Cloud findings, tracking remediation with application teams and coordinating external penetration tests through fix and retest.</li>
-            <li>Handled production security incidents end to end: when Microsoft Defender real-time protection flagged threats in code, VMs or infrastructure, isolated the affected resource, ran advanced Defender scans, assessed data for recovery, rebuilt clean VMs, redeployed the application and restored service, then contributed to post-incident reports (for example, an IIS CVE on a production web server).</li>
-          </ul>
-          <h4>Automation and Observability</h4>
-          <ul>
-            <li>Reduced manual effort by 50% by documenting repeatable migration runbooks and automating environment setup, enabling reuse on future migrations.</li>
-            <li>Eliminated manual setup and delivered consistent deployments across environments by automating infrastructure provisioning with reusable Terraform modules in Azure DevOps pipelines across Azure, AWS and GCP.</li>
-            <li>Automated the Azure Data Factory CI/CD pipeline (build validates ADF ARM templates; release deploys a controlled ARM template package), enabling consistent, low-risk promotion from lower to higher environments.</li>
-            <li>Configured AI-based monitoring for AKS with Datadog as a reusable setup built for company-wide adoption, and set up Azure Monitor AI-based monitoring, extending observability toward AIOps.</li>
-          </ul>
-          <h4>Key Projects</h4>
-          <ul>
-            <li><b>MRA GPT, Azure AI and Databricks:</b> Automated Azure Databricks ETL deployments through Azure DevOps bundle jobs, standardizing release promotion and improving delivery speed.</li>
-            <li><b>Ring, Azure Platform Engineering:</b> Customized reusable Terraform modules to meet application infrastructure requirements and implemented approval-gated CI/CD pipelines, accelerating delivery across multiple application teams.</li>
-            <li><b>Supersonic and Trace, MLOps and LLM:</b> Integrated LLM services with a Python backend and deployed Redis caching on AKS to reduce repeated processing, improve application performance and accelerate ML delivery.</li>
-            <li><b>SPIRE, Azure Data Platform:</b> Designed Azure Data Factory pipelines to ingest data from multiple on-premises and cloud sources into Azure Storage and Azure SQL through secured public and private integration runtimes.</li>
-          </ul>
-        </details>
-      
+          <p class="intro">Technical lead for the architecture and delivery of DevSecOps, cloud security, cloud platform and MLOps work on enterprise Azure programs spanning data engineering, AI/LLM services and multi-environment application platforms.</p><p class="intro">Client: a large reinsurance company with offices worldwide, supporting its APAC and EMEA regions.</p><h4>Leadership</h4><ul><li>Led and mentored a cross-functional team of 15 DevOps engineers, developers and QA engineers supporting 11 application teams, coordinating with 20 additional regional stakeholders across the US, Canada, EMEA and APAC on technical design, security approvals, release planning and production cutovers across four environments.</li></ul><h4>Architecture and Platform</h4><ul><li>Accelerated ML delivery cycles by 40% and improved platform reliability by designing, deploying and administering scalable MLOps infrastructure on Azure Kubernetes Service, with Argo CD-based GitOps, Datadog observability and reusable Kustomize manifests for cluster administration, workload deployments, namespaces, application environments and private endpoint configurations.</li><li>Set up AWS and Azure landing zones: an AWS Organizations hierarchy from the root account to OUs per business unit and environment, and the matching Azure hierarchy of management groups per business unit and environment subscriptions.</li><li>Architected an end-to-end Azure data platform with Terraform that met security governance requirements and prevented data exfiltration: data from SCCM, Visual Studio, ServiceNow and antivirus consoles flows through Azure Data Factory into a Storage Account over a VNet-isolated path (public and private Azure Integration Runtimes), then a two-stage SQL Server ETL into Power BI.</li><li>Designed a Databricks big-data architecture with isolated LAB/PRP and UAT/PRD environments for the business-built insurance pricing model (Python code in Databricks), enforcing code vulnerability and quality scanning to standardize deployments and strengthen compliance.</li><li>Improved data transformation throughput by 40% by building Medallion Architecture pipelines (bronze, silver, gold) with Databricks jobs triggered from Azure DevOps CI/CD, automating ETL workflows.</li></ul><details><summary></summary><h4>Security and Governance</h4><ul><li>Implemented and maintained security controls in ISO 27001 and SOC 2-audited banking and insurance environments.</li><li>Designed private-only Azure networking for internal applications: closed web apps and back-end services inside VNets with private endpoints, restricting access to the internal corporate network.</li><li>Secured all external-facing applications behind Azure Front Door with WAF policies (managed rule set 2.2) and DDoS protection, tuning rules and verifying coverage in production.</li><li>Removed public exposure of back-end services by enforcing zero-trust access and DNS security with Microsoft Entra ID, RBAC and least privilege, Private Link, private endpoints and Private DNS zones.</li><li>Implemented policy-as-code governance for cloud FinOps and security using Azure Policy, AWS Service Control Policies and Google Cloud Organization Policy, restricting oversized non-production compute, enforcing guardrails across subscriptions and accounts, and controlling cloud costs.</li><li>Embedded security scanning in CI/CD pipelines: Fortify (SAST), JFrog Xray (SCA and container image scanning), Teamscale (code quality), tfsec (Terraform security checks) and secret scanning, with approval-gated releases; hardened containers on AKS, EKS and GKE with non-root images and only required ports open via Kustomize.</li><li>Implemented encryption at rest with customer-managed keys in Azure Key Vault, keeping key control and rotation with the client.</li><li>Managed application secrets, keys and certificates in Azure Key Vault, with RBAC and private endpoint access.</li><li>Integrated Azure Key Vault with Azure DevOps pipelines to remove hard-coded secrets from code and variable groups.</li><li>Ran end-to-end vulnerability management, triaging scanner and Defender for Cloud findings, tracking remediation with application teams and coordinating external penetration tests through fix and retest.</li><li>Handled production security incidents end to end: when Microsoft Defender real-time protection flagged threats in code, VMs or infrastructure, isolated the affected resource, ran advanced Defender scans, assessed data for recovery, rebuilt clean VMs, redeployed the application and restored service, then contributed to post-incident reports (for example, an IIS CVE on a production web server).</li></ul><h4>Automation and Observability</h4><ul><li>Improved MTTR by 35% by establishing a centralized monitoring framework with Azure Monitor and AWS CloudWatch dashboards and alerts.</li><li>Reduced manual effort by 50% by documenting repeatable migration runbooks and automating environment setup, enabling reuse on future migrations.</li><li>Eliminated manual setup and delivered consistent deployments across environments by automating infrastructure provisioning with reusable Terraform modules in Azure DevOps pipelines across Azure, AWS and GCP.</li><li>Automated the Azure Data Factory CI/CD pipeline (build validates ADF ARM templates; release deploys a controlled ARM template package), enabling consistent, low-risk promotion from lower to higher environments.</li><li>Configured AI-based monitoring for AKS with Datadog as a reusable setup built for company-wide adoption, and set up Azure Monitor AI-based monitoring, extending observability toward AIOps.</li></ul><h4>Key Projects</h4><ul><li><b>MRA GPT, Azure AI and Databricks:</b> Automated Azure Databricks ETL deployments through Azure DevOps bundle jobs, standardizing release promotion and improving delivery speed.</li><li><b>Ring, Azure Platform Engineering:</b> Customized reusable Terraform modules to meet application infrastructure requirements and implemented approval-gated CI/CD pipelines, accelerating delivery across multiple application teams.</li><li><b>Supersonic and Trace, MLOps and LLM:</b> Integrated LLM services with a Python backend and deployed Redis caching on AKS to reduce repeated processing, improve application performance and accelerate ML delivery.</li><li><b>SPIRE, Azure Data Platform:</b> Designed Azure Data Factory pipelines to ingest data from multiple on-premises and cloud sources into Azure Storage and Azure SQL through secured public and private integration runtimes.</li></ul></details>
         </div>
       </article>
       <article class="job">
-        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>IT Analyst, DevOps Engineer</h3><span class="co">Tata Consultancy Services, Chennai</span><span class="when num">Oct 2022 – Jul 2024</span></div></div>
+        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>IT Analyst, DevOps Engineer</h3><span class="co">Tata Consultancy Services (TCS), Chennai, India</span><span class="when num">Oct 2022 – Jul 2024</span></div></div>
         <div>
-        <ul>
-          <li>Achieved zero downtime migrating a Python backend and SQL database from on-premises to Azure Web Apps and Azure SQL using a blue-green deployment strategy.</li>
-          <li>Reduced deployment time by 40% and improved reliability by migrating 20+ static real-estate websites from TFVC and on-premises servers to Git and Azure Web Apps with isolated non-production and production slots.</li>
-          <li>Built a single CI/CD pipeline for both infrastructure and code for the IndexPI real-estate application (PHP backend, Apache frontend): builds the code, runs Terraform plan and apply, then deploys the application to that infrastructure.</li>
-          <li>Shortened release cycles by 30% by building YAML CI/CD pipelines for Flutter (Dart) mobile apps that automate APK and IPA builds and publish to Apple App Store Connect and Firebase App Distribution, with the apps’ backend APIs published and managed through Azure API Management.</li>
-        </ul>
-        <details>
-          <summary></summary>
-          <ul>
-            <li>Improved collaboration and deployment efficiency by 20% by converting classic pipelines to YAML and migrating repositories and pipelines from Azure DevOps to GitHub Actions for deployments to Azure and AWS.</li>
-            <li>Automated infrastructure provisioning with Terraform on Azure and AWS, standardizing compute, storage and networking across DEV, QA, UAT and PROD.</li>
-            <li>Managed secrets and encryption keys on Google Cloud with Secret Manager and Cloud KMS.</li>
-            <li>Embedded SonarQube Cloud in pipelines for automated code quality and vulnerability scanning, enforcing DevSecOps compliance at reduced cost.</li>
-            <li>Deployed all IndexPI monitoring end to end as code with Terraform, integrating AWS CloudWatch to track hit counts, server load and PHP metrics and giving the team proactive performance visibility.</li>
-          </ul>
-        </details>
-      
+          <ul><li>Achieved zero downtime migrating a Python backend and SQL database from on-premises to Azure Web Apps and Azure SQL using a blue-green deployment strategy.</li><li>Reduced deployment time by 40% and improved reliability by migrating 20+ static real-estate websites from TFVC and on-premises servers to Git and Azure Web Apps with isolated non-production and production slots.</li><li>Shortened release cycles by 30% by building YAML CI/CD pipelines for Flutter (Dart) mobile apps that automate APK and IPA builds and publish to Apple App Store Connect and Firebase App Distribution, with the apps’ backend APIs published and managed through Azure API Management.</li><li>Improved collaboration and deployment efficiency by 20% by converting classic pipelines to YAML and migrating repositories and pipelines from Azure DevOps to GitHub Actions for deployments to Azure and AWS.</li></ul><details><summary></summary><ul><li>Automated infrastructure provisioning with Terraform on Azure and AWS, standardizing compute, storage and networking across DEV, QA, UAT and PROD.</li><li>Managed secrets and encryption keys on Google Cloud with Secret Manager and Cloud KMS.</li><li>Embedded SonarQube Cloud in pipelines for automated code quality and vulnerability scanning, enforcing DevSecOps compliance at reduced cost.</li><li>Built a single CI/CD pipeline for both infrastructure and code for the IndexPI real-estate application (PHP backend, Apache frontend): builds the code, runs Terraform plan and apply, then deploys the application to that infrastructure.</li><li>Deployed all IndexPI monitoring end to end as code with Terraform, integrating AWS CloudWatch to track hit counts, server load and PHP metrics and giving the team proactive performance visibility.</li></ul></details>
         </div>
       </article>
       <article class="job">
-        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>DevOps Engineer</h3><span class="co">PrideTech India, Chennai</span><span class="when num">Jan 2020 – Oct 2022</span></div></div>
+        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>DevOps Engineer</h3><span class="co">PrideTech India Pvt Ltd, Chennai, India</span><span class="when num">Jan 2020 – Oct 2022</span></div></div>
         <div>
-        <ul>
-          <li>Modernized Launch ATS from Rancher-managed Kubernetes on Amazon EC2 to Amazon ECS using reusable Terraform modules and blue-green deployment; migrated MongoDB to Amazon DocumentDB using AWS DMS full-load and change-data-capture replication, maintaining data integrity during the controlled production cutover.</li>
-          <li>Sustained 99.9% uptime for critical network components by optimizing AWS services (EC2, ELB, IAM, S3, RDS, VPC, Route 53, CloudFront, CloudWatch, CloudFormation) for high availability, scalability and reliability, with S3, EBS and EFS storage.</li>
-          <li>Set up the infrastructure and installed an ELK Stack cloud server (Elasticsearch, Logstash, Kibana), feeding it data from Rancher-managed Kubernetes on EC2 and the Launch ATS applications.</li>
-        </ul>
-        <details>
-          <summary></summary>
-          <h4>AWS Platform and Migration</h4>
-          <ul>
-            <li>Improved application uptime by 25% by driving performance and reliability improvements for the Launch ATS and Launch VMS applications on AWS.</li>
-            <li>Cut infrastructure costs by 50% by automating an OpenVPN deployment on EC2 with Terraform, alongside CloudWatch alarms and EBS/S3 storage management, eliminating license costs.</li>
-            <li>Automated MongoDB backups from EC2 to S3 with Bash scripts (compression, encryption, 7-day retention), delivering secure, cost-effective data protection.</li>
-            <li>Migrated VMware VMs to AWS using Server Migration Service (SMS) and VM Import, improving cloud efficiency.</li>
-            <li>Enforced RBAC and least privilege access by configuring and maintaining IAM policies across AWS accounts.</li>
-            <li>Managed secrets and encryption keys on AWS with Secrets Manager and KMS.</li>
-          </ul>
-          <h4>Microsoft 365 and Endpoint Security</h4>
-          <ul>
-            <li>Reduced data-related incidents by 20% by designing and implementing Microsoft DLP policies on Microsoft 365, and implemented Azure monitoring that achieved 99% incident detection across email, OneDrive and SharePoint.</li>
-            <li>Secured Microsoft 365 identities with Entra ID Conditional Access and Entra ID Protection risk-based sign-in and user-risk policies.</li>
-            <li>Configured email and threat protection with Defender for Office 365 and Exchange Online Protection, investigated incidents in Microsoft Defender XDR, and used Microsoft Sentinel for log collection, alerting and threat detection.</li>
-            <li>Implemented Microsoft Purview sensitivity labels and retention policies across Microsoft 365, extending data protection alongside DLP.</li>
-            <li>Reduced device configuration time by 20% and strengthened security compliance by configuring corporate machine policies with Intune (MDM and EDR setup) and Azure; independently managed software and feature updates for 750+ devices.</li>
-          </ul>
-          <h4>Operations and Collaboration</h4>
-          <ul>
-            <li>Integrated Prometheus with Microsoft Entra ID (Azure AD) sign-in logs and built Grafana dashboards for user-activity monitoring; implemented business-required domain setups in Active Directory to improve management and operational oversight.</li>
-            <li>Collaborated with cross-functional teams to adopt DevOps methodologies, reducing deployment cycles; authored and standardized SOPs and training for troubleshooting and deployment, improving team performance and operational consistency.</li>
-            <li>Reduced issue response time by 15% through disciplined ticket handling and change management.</li>
-          </ul>
-        </details>
-      
+          <h4>AWS Platform and Migration</h4><ul><li>Modernized Launch ATS from Rancher-managed Kubernetes on Amazon EC2 to Amazon ECS using reusable Terraform modules and blue-green deployment; migrated MongoDB to Amazon DocumentDB using AWS DMS full-load and change-data-capture replication, maintaining data integrity during the controlled production cutover.</li><li>Sustained 99.9% uptime for critical network components by optimizing AWS services (EC2, ELB, IAM, S3, RDS, VPC, Route 53, CloudFront, CloudWatch, CloudFormation) for high availability, scalability and reliability, with S3, EBS and EFS storage.</li><li>Improved application uptime by 25% by driving performance and reliability improvements for the Launch ATS and Launch VMS applications on AWS.</li></ul><details><summary></summary><ul><li>Cut infrastructure costs by 50% by automating an OpenVPN deployment on EC2 with Terraform, alongside CloudWatch alarms and EBS/S3 storage management, eliminating license costs.</li><li>Automated MongoDB backups from EC2 to S3 with Bash scripts (compression, encryption, 7-day retention), delivering secure, cost-effective data protection.</li><li>Migrated VMware VMs to AWS using Server Migration Service (SMS) and VM Import, improving cloud efficiency.</li><li>Enforced RBAC and least privilege access by configuring and maintaining IAM policies across AWS accounts.</li><li>Managed secrets and encryption keys on AWS with Secrets Manager and KMS.</li></ul><h4>Microsoft 365 and Endpoint Security</h4><ul><li>Reduced data-related incidents by 20% by designing and implementing Microsoft DLP policies on Microsoft 365, and implemented Azure monitoring that achieved 99% incident detection across email, OneDrive and SharePoint.</li><li>Secured Microsoft 365 identities with Entra ID Conditional Access and Entra ID Protection risk-based sign-in and user-risk policies.</li><li>Configured email and threat protection with Defender for Office 365 and Exchange Online Protection, investigated incidents in Microsoft Defender XDR, and used Microsoft Sentinel for log collection, alerting and threat detection.</li><li>Implemented Microsoft Purview sensitivity labels and retention policies across Microsoft 365, extending data protection alongside DLP.</li><li>Reduced device configuration time by 20% and strengthened security compliance by configuring corporate machine policies with Intune (MDM and EDR setup) and Azure; independently managed software and feature updates for 750+ devices.</li></ul><h4>Operations and Collaboration</h4><ul><li>Set up the infrastructure and installed an ELK Stack cloud server (Elasticsearch, Logstash, Kibana), feeding it data from Rancher-managed Kubernetes on EC2 and the Launch ATS applications.</li><li>Integrated Prometheus with Microsoft Entra ID (Azure AD) sign-in logs and built Grafana dashboards for user-activity monitoring; implemented business-required domain setups in Active Directory to improve management and operational oversight.</li><li>Collaborated with cross-functional teams to adopt DevOps methodologies, reducing deployment cycles; authored and standardized SOPs and training for troubleshooting and deployment, improving team performance and operational consistency.</li><li>Reduced issue response time by 15% through disciplined ticket handling and change management.</li></ul></details>
         </div>
       </article>
       <article class="job">
-        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>Service Desk Engineer to Team Lead</h3><span class="co">Alchemy Techsol and Future Focus Infotech<span>Client: Virtusa</span></span><span class="when num">Jul 2017 – Jan 2020</span></div></div>
+        <div class="job-meta"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><div><h3>Service Desk Engineer to Senior Service Desk Engineer (Team Lead)</h3><span class="co">Alchemy Techsol India &amp; Future Focus Infotech<span>Client: Virtusa, Chennai, India</span></span><span class="when num">Jul 2017 – Jan 2020</span></div></div>
         <div>
-        <ul>
-          <li>Delivered L1–L3 support, incident root-cause analysis, escalations, and SLA-driven resolution; led and mentored junior engineers.</li>
-        </ul>
-      
+          <ul><li>Delivered L1–L3 support, incident root-cause analysis, escalations, and SLA-driven resolution; led and mentored junior engineers.</li></ul>
         </div>
       </article>
       </div>
@@ -451,11 +359,11 @@
     <section aria-labelledby="h-certs">
       <div class="sec-head"><h2 id="h-certs">Certifications</h2></div>
       <ul class="rows">
-        <li><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/d06971b1e5880024" target="_blank" rel="noopener noreferrer">Azure Solutions Architect Expert (AZ-305)</a><span class="meta">Microsoft · Nov 2026</span></li>
-        <li><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/59c62f63f5c10961" target="_blank" rel="noopener noreferrer">Azure Administrator Associate (AZ-104)</a><span class="meta">Microsoft · Nov 2026</span></li>
-        <li><a href="https://www.credly.com/badges/b1c28514-b916-46d4-93ef-3c9e997aca69/public_url" target="_blank" rel="noopener noreferrer">Security, Compliance, and Identity Fundamentals (SC-900)</a><span class="meta">Microsoft · Apr 2023</span></li>
-        <li><a href="https://www.credly.com/badges/87b96005-ed06-4495-8411-8cb8ee0599a6/public_url" target="_blank" rel="noopener noreferrer">Azure Fundamentals (AZ-900)</a><span class="meta">Microsoft · Apr 2022</span></li>
-        <li><a href="https://www.credly.com/badges/8f220680-10fd-4892-ad97-a12de833fa8e/public_url" target="_blank" rel="noopener noreferrer">AWS Solutions Architect – Associate</a><span class="meta">AWS · Sep 2021 – Sep 2024</span></li>
+        <li><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/d06971b1e5880024" target="_blank" rel="noopener noreferrer">Microsoft Certified: Azure Solutions Architect Expert (AZ-305)</a><span class="meta">Microsoft · Nov 2026</span></li>
+        <li><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/59c62f63f5c10961" target="_blank" rel="noopener noreferrer">Microsoft Certified: Azure Administrator Associate (AZ-104)</a><span class="meta">Microsoft · Nov 2026</span></li>
+        <li><a href="https://www.credly.com/badges/b1c28514-b916-46d4-93ef-3c9e997aca69/public_url" target="_blank" rel="noopener noreferrer">Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)</a><span class="meta">Microsoft · Apr 2023</span></li>
+        <li><a href="https://www.credly.com/badges/87b96005-ed06-4495-8411-8cb8ee0599a6/public_url" target="_blank" rel="noopener noreferrer">Microsoft Certified: Azure Fundamentals (AZ-900)</a><span class="meta">Microsoft · Apr 2022</span></li>
+        <li><a href="https://www.credly.com/badges/8f220680-10fd-4892-ad97-a12de833fa8e/public_url" target="_blank" rel="noopener noreferrer">AWS Certified Solutions Architect – Associate</a><span class="meta">Amazon Web Services · Sep 2021 – Sep 2024</span></li>
       </ul>
     </section>
 
@@ -467,16 +375,13 @@
           <a class="icon-btn" href="https://github.com/jasuhail/Aws_openvpn_regionwise" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
         </div>
         <p>Built a reusable Terraform setup that provides a personal OpenVPN server on AWS in any chosen region in about 5 minutes, replacing manual configuration with repeatable infrastructure as code.</p>
-        <div class="tags"><span>Terraform</span><span>AWS</span><span>OpenVPN</span></div>
+        <div class="tags"><span>Technology stack: Terraform, AWS, OpenVPN</span></div>
       </div>
     </section>
 
     <section aria-labelledby="h-edu">
       <div class="sec-head"><h2 id="h-edu">Education and languages</h2></div>
-      <ul class="rows">
-        <li><span>B.Tech, Aeronautical Engineering<span class="sub">Vel Tech Dr. RR &amp; Dr. SR Technical University, Chennai · CGPA 8.09</span></span></li>
-        <li><span>Languages<span class="sub">English, Tamil, Malayalam, Arabic (intermediate reading)</span></span></li>
-      </ul>
+      <ul class="rows"><li><span>B.Tech in Aeronautical Engineering<span class="sub">Vel Tech Dr. RR &amp; Dr. SR Technical University, Chennai, India. CGPA: 8.09/10</span></span></li><li><span>Languages<span class="sub">English, Tamil, Malayalam, Arabic (intermediate reading proficiency)</span></span></li></ul>
     </section>
   </main>
 
