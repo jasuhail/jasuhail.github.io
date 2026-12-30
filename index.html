@@ -192,9 +192,16 @@
   .sec-link { font-size: 14px; color: var(--text-2); text-decoration: none; }
   .sec-link:hover { color: var(--text); }
 
-  /* Footer */
-  footer { margin: 96px 0 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
-  footer .links { display: flex; gap: 8px; }
+  /* Footer: a soft 3D meadow with the name across the sky */
+  .scene-wrap { margin-top: 128px; }
+  .scene { position: relative; aspect-ratio: 1916 / 821; max-height: 760px; width: 100%; overflow: hidden; }
+  .scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
+  .scene::before { content: ""; position: absolute; inset: 0 0 auto; height: 28%; z-index: 1; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .scene-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--line); font-size: 14px; line-height: 22px; color: var(--muted); }
+  .scene-links { display: flex; gap: 24px; }
+  .scene-links a { font-weight: 500; text-decoration: none; color: var(--text-2); }
+  .scene-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .scene-mark { position: absolute; z-index: 2; left: 0; right: 0; top: 19%; margin: 0; text-align: center; font: 500 clamp(56px, 12.5vw, 220px)/1 var(--sans); letter-spacing: -0.045em; color: #ffffff; white-space: nowrap; pointer-events: none; }
 
   /* Resume dialog */
   dialog { border: 1px solid var(--line-2); border-radius: 16px; padding: 24px; width: 400px; max-width: 92vw; background: var(--card); color: var(--text); }
@@ -227,6 +234,11 @@
     .rows li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .rows .meta { text-align: left; white-space: normal; }
     section { padding-top: 64px; }
+    .scene-wrap { margin-top: 96px; }
+    .scene { aspect-ratio: auto; height: 360px; }
+    .scene-img { object-position: 72% 100%; }
+    .scene-top { flex-direction: column; gap: 12px; }
+    .scene-mark { top: 26%; font-size: 15vw; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
@@ -385,15 +397,22 @@
     </section>
   </main>
 
-  <footer>
-    <span>Thanks for stopping by &middot; &copy; <span id="year">2026</span> Ameer Suhail, India</span>
-    <span class="links">
-      <a class="icon-btn" href="mailto:ameer.suhail@ymail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-      <a class="icon-btn" href="https://in.linkedin.com/in/ameersuhail-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-      <a class="icon-btn" href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
-    </span>
-  </footer>
 </div>
+
+<footer class="scene-wrap">
+  <div class="scene-top wrap">
+    <span>Thanks for stopping by<br />&copy; <span id="year">2026</span> Ameer Suhail, India</span>
+    <span class="scene-links">
+      <a href="mailto:ameer.suhail@ymail.com">Email</a>
+      <a href="https://in.linkedin.com/in/ameersuhail-j" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+  </div>
+  <div class="scene">
+  <img class="scene-img" src="./assets/images/footer-meadow.webp" srcset="./assets/images/footer-meadow-1280.webp 1280w, ./assets/images/footer-meadow.webp 1916w" sizes="100vw" width="1916" height="821" loading="lazy" alt="A small server cabinet with a teal status light standing alone in a green meadow" />
+  <p class="scene-mark" aria-hidden="true">Ameer Suhail</p>
+  </div>
+</footer>
 
 <dialog id="resume-dialog" aria-labelledby="dlg-title">
   <form id="resume-form" novalidate>
