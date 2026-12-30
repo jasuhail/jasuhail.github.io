@@ -62,25 +62,25 @@
 </script>
 
 <style>
-  /* unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. Direction: steady, exact, quietly confident; a platform engineer's release night */
+  /* unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. Quiet graphite chrome, one teal accent */
   :root {
     color-scheme: dark;
-    --bg: #0b0d14; --deep: #07080d; --card: #11141c; --raised: #1a1e28;
-    --text: #eef0f5; --text-2: #a3a9b8; --muted: #7a8296;
-    --line: rgb(238 240 245 / .08); --line-2: rgb(238 240 245 / .14);
+    --bg: #141415; --deep: #0f0f10; --card: #19191b; --raised: #232325;
+    --text: #ededed; --text-2: #a1a1a6; --muted: #85858b;
+    --line: rgb(237 237 237 / .08); --line-2: rgb(237 237 237 / .14);
     --accent: #2dd4bf; --accent-ink: #5eead4; --accent-soft: rgb(45 212 191 / .12);
-    --btn: #eef0f5; --btn-text: #0b0d14; --btn-hover: #d9dce5;
+    --btn: #ededed; --btn-text: #141415; --btn-hover: #d4d4d8;
     --icon-filter: grayscale(1) brightness(0) invert(.62);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace;
   }
   [data-theme="light"] {
     color-scheme: light;
-    --bg: #f5f7fa; --deep: #eceff4; --card: #ffffff; --raised: #eceff4;
-    --text: #111827; --text-2: #4b5565; --muted: #6b7487;
-    --line: rgb(17 24 39 / .08); --line-2: rgb(17 24 39 / .14);
+    --bg: #fafafa; --deep: #f4f4f5; --card: #ffffff; --raised: #f4f4f5;
+    --text: #171717; --text-2: #525252; --muted: #737373;
+    --line: rgb(23 23 23 / .08); --line-2: rgb(23 23 23 / .14);
     --accent: #0f766e; --accent-ink: #0f766e; --accent-soft: rgb(15 118 110 / .1);
-    --btn: #111827; --btn-text: #ffffff; --btn-hover: #273244;
+    --btn: #171717; --btn-text: #ffffff; --btn-hover: #2e2e33;
     --icon-filter: grayscale(1) brightness(0) invert(.42);
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -126,7 +126,10 @@
   .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
   .stat b { display: block; font: 500 28px/1 var(--sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .stat span { display: block; margin-top: 8px; font-size: 13px; color: var(--text-2); }
-  .stat:first-child b { color: var(--accent-ink); }
+  /* Experience markers */
+  .mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
+  .mark svg { width: 12px; height: 12px; }
+  .job-meta .mark { background: var(--accent-soft); color: var(--accent-ink); }
 
   /* Sections */
   section { padding-top: 96px; }
@@ -198,7 +201,7 @@
 
   /* Resume dialog */
   dialog { border: 1px solid var(--line-2); border-radius: 16px; padding: 24px; width: 400px; max-width: 92vw; background: var(--card); color: var(--text); }
-  dialog::backdrop { background: rgb(7 8 13 / .6); }
+  dialog::backdrop { background: rgb(15 15 16 / .6); }
   dialog h3 { margin: 0 0 4px; font-size: 18px; font-weight: 500; }
   dialog p { margin: 0 0 8px; color: var(--text-2); font-size: 14px; }
   dialog label { display: block; margin: 12px 0 4px; font-size: 13px; font-weight: 500; color: var(--text-2); }
