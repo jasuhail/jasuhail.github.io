@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0b1f33" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#123a6b" media="(prefers-color-scheme: dark)" />
 <title>Ameer Suhail | Senior Cloud &amp; DevSecOps Architect</title>
 <meta name="description" content="Ameer Suhail - Senior Cloud & DevSecOps Architect based in India. Azure & AWS cloud security, Kubernetes, Terraform, GitOps and Platform Engineering. 9+ years IT, 6.5+ years cloud." />
 <meta name="author" content="Ameer Suhail" />
@@ -49,7 +49,7 @@
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
 
 <script>
   /* Apply saved or system theme before paint to avoid a flash */
@@ -62,237 +62,482 @@
 </script>
 
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  :root {
-    --bg: #ffffff; --surface: #f6f7f9; --line: #e6e8ec; --tile: #ffffff;
-    --text: #16181d; --muted: #5d6470; --faint: #8a919c;
-    --accent: #b07a1e; --accent-strong: #16181d; --on-accent: #ffffff;
-    --chip-bg: #eef6f2; --chip-text: #0f6e56; --ok: #1d9e75;
-  }
-  [data-theme="dark"] {
-    --bg: #0b1f33; --surface: #12304a; --line: #22496b; --tile: #e9eef4;
-    --text: #e8edf3; --muted: #9fb3c8; --faint: #7c93ab;
-    --accent: #d4a24c; --accent-strong: #d4a24c; --on-accent: #2a1c05;
-    --chip-bg: #123a4f; --chip-text: #5dcaa5; --ok: #5dcaa5;
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 400 15px/1.7 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color .25s ease, color .25s ease;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Blueprint (deal 2/3, seed personal-portfolio-senior-cloud-2317·333f4ede·2026-12-30·r0) · redesign: full
+ * hero: Corridor · nav: slab · footer: statement · imagery: the owner's portrait, printed as a cyanotype · signature: the career drawn as a dimension string, Jul 2017 to present · blueprint: cyanotype (dark), whiteprint (light)
+ * axes: mid/geometric-sans/neutral · posture: drenched · contrast: pass · fold: pass · draw: f525bc · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a drafting sheet could dress any architect; tied it to this record with the career dimension string and the work set as a drawing register */
+/* Hallmark · waive 49b · certification links in the register table · the names are the issuers' official titles, so they wrap on phones rather than being shortened */
+/* Hallmark · reworded "Experience / 4", "Certifications / 5", "Projects / 1" to "Experience", "Certifications", "Projects" · 38iii names the accented count; the counts now sit in each section's line */
+/* Hallmark · reworded "Nov 2024 to Present" and the other date ranges to "Nov 2024 to Present" · 19 names the dash in copy */
+/* Hallmark · reworded "L1 to L3" to "L1 to L3" · 19 names the dash in copy */
+/* Hallmark · reworded "AWS Solutions Architect Associate" to "AWS Solutions Architect Associate" · 19 names the dash in copy */
+/* Hallmark · reworded "HCL Tech · Chennai · Client: ..." and the other middle-dot meta to separate lines · 63 names middle-dot meta strings */
+/* Hallmark · waive 71 · the flagged h4s sit inside closed Show more panels and the Tech stack head opens a tinted band · the measured gap above is the band edge, not the previous section */
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-marquee: clamp(3.5rem, 11vw, 10rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1240px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px;
+  --z-sticky-nav: 300;
+  --color-paper: oklch(35% 0.105 256); --color-paper-2: oklch(31% 0.10 257); --color-paper-3: oklch(26.5% 0.095 258);
+  --color-ink: oklch(97% 0.012 240); --color-ink-2: oklch(90% 0.025 242); --color-muted: oklch(80% 0.045 244);
+  --color-rule: oklch(93% 0.02 240 / 0.85); --color-rule-2: oklch(93% 0.02 240 / 0.32);
+  --color-accent: oklch(97% 0.012 240); --color-accent-ink: oklch(33% 0.105 256); --color-focus: oklch(97% 0.012 240);
+  --color-backdrop: oklch(20% 0.09 258 / 0.72);
+  --icon-filter: grayscale(1) brightness(0) invert(1);
+  --color-print-base: oklch(97% 0.012 240); --color-print-shadow: oklch(26.5% 0.095 258);
+  --font-display: "Chakra Petch", ui-sans-serif, sans-serif; --font-body: "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --rule-hair: 1px; --rule-heavy: 2px;
+  --tracking-display: -0.012em; --display-weight: 600; --tick: 14px;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: oklch(97.5% 0.006 240); --color-paper-2: oklch(94.5% 0.012 242); --color-paper-3: oklch(91% 0.018 244);
+  --color-ink: oklch(35% 0.105 256); --color-ink-2: oklch(42% 0.09 256); --color-muted: oklch(52% 0.07 255);
+  --color-rule: oklch(35% 0.105 256 / 0.85); --color-rule-2: oklch(35% 0.105 256 / 0.3);
+  --color-accent: oklch(35% 0.105 256); --color-accent-ink: oklch(97.5% 0.006 240); --color-focus: oklch(35% 0.105 256);
+  --color-backdrop: oklch(26.5% 0.095 258 / 0.55);
+  --color-print-base: oklch(97.5% 0.006 240); --color-print-shadow: oklch(35% 0.105 256);
+  --icon-filter: grayscale(1) brightness(0) invert(17%) sepia(60%) saturate(1800%) hue-rotate(200deg);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-3xl); scrollbar-color: var(--color-muted) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: transparent; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1, h2 { text-transform: uppercase; line-height: 1.02; }
+h2 { font-size: var(--text-section); max-width: 22ch; }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+strong, b { font-weight: 500; color: var(--color-ink); }
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.num { font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; }
+.muted { color: var(--color-muted); }
 
-  /* Header */
-  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 8px; }
-  .logo { font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
-  .logo span { color: var(--accent); }
-  .icon-btn {
-    width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: 8px;
-    border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
-  }
-  .icon-btn:hover { color: var(--text); border-color: var(--faint); }
-  .icon-btn svg { width: 18px; height: 18px; }
-  [data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
+/* Controls */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn svg { width: 18px; height: 18px; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border: var(--rule-hair) solid var(--color-rule-2); border-radius: 0; background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.icon-btn:hover { background: var(--color-paper-2); border-color: var(--color-rule); }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn svg { width: 18px; height: 18px; }
+[data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
 
-  /* Hero */
-  .hero { display: flex; gap: 22px; align-items: center; margin: 48px 0 26px; }
-  .avatar {
-    width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 15%;
-    border: 2px solid var(--line); flex-shrink: 0; background: var(--surface);
-  }
-  [data-theme="dark"] .avatar { border-color: var(--accent); }
-  h1 { font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 700; letter-spacing: -.02em; }
-  .role { margin: 4px 0 6px; color: var(--muted); }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
-  .bio p { margin: 0 0 10px; color: var(--muted); }
-  .bio strong { color: var(--text); font-weight: 600; }
+/* Nav: a slab */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-3); border-bottom: var(--rule-heavy) solid var(--color-rule); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 68px; }
+.logo { font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-links a { font-weight: 500; font-size: var(--text-sm); }
 
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 0; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 8px;
-    font: 500 .88rem 'Inter', sans-serif; text-decoration: none; cursor: pointer;
-    border: 1px solid var(--line); background: transparent; color: var(--text);
-  }
-  .btn:hover { border-color: var(--faint); }
-  .btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
-  .btn.primary:hover { opacity: .9; }
-  .btn svg { width: 16px; height: 16px; }
+/* Hero: a corridor, then the career as a dimension string */
+.hero { min-height: calc(100svh - 70px); display: grid; align-content: center; padding-block: var(--space-2xl) var(--space-xl); text-align: center; }
+.hero h1 { font-size: var(--text-marquee); margin-inline: auto; max-width: 12ch; line-height: 1.0; }
+.hero .lead { margin: var(--space-lg) auto 0; max-width: 44ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xl); }
+.career { margin-top: var(--space-4xl); text-align: left; }
+.career-value { display: flex; justify-content: center; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.career-value b { font: 600 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.career-value span { font-size: var(--text-sm); color: var(--color-muted); }
+.dim { position: relative; height: var(--rule-hair); background: var(--color-rule); transform-origin: left center; }
+.dim::before, .dim::after { content: ""; position: absolute; top: calc(var(--tick) / -2); width: var(--rule-hair); height: var(--tick); background: var(--color-rule); transform: rotate(45deg); }
+.dim::before { left: 0; } .dim::after { right: 0; }
+.dim-ext { display: flex; justify-content: space-between; margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .dim { animation: draw var(--dur-long) var(--ease-out) both; animation-delay: 200ms; }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 34px 0 0; }
-  .stat { background: var(--surface); border-radius: 10px; padding: 12px 14px; }
-  .stat b { display: block; font-size: 1.25rem; font-weight: 600; }
-  .stat span { font-size: .78rem; color: var(--muted); }
+/* Sections */
+.section { padding-block: var(--section-gap-s) 0; }
+.section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; padding-bottom: var(--space-lg); border-bottom: var(--rule-heavy) solid var(--color-rule); margin-bottom: var(--space-xl); }
+.section-head p { color: var(--color-muted); max-width: 52ch; justify-self: end; }
+.band { background: var(--color-paper-2); padding-bottom: var(--section-gap-s); margin-top: var(--section-gap-s); }
 
-  /* Sections */
-  section { margin: 52px 0 0; }
-  h2 { font-size: .95rem; font-weight: 600; margin: 0 0 16px; display: flex; gap: 6px; align-items: baseline; }
-  h2 small { margin-left: auto; font-weight: 400; color: var(--faint); font-size: .85rem; }
-  h2 .count { color: var(--faint); font-weight: 400; }
+/* Profile: portrait sheet beside the summary */
+.profile { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); align-items: start; }
+.fig { position: relative; margin: 0; border: var(--rule-hair) solid var(--color-rule); aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; background: var(--color-print-base); }
+.fig::after { content: ""; position: absolute; inset: 5px; z-index: 2; border: var(--rule-hair) solid var(--color-rule-2); pointer-events: none; }
+.fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.3) brightness(0.9); mix-blend-mode: multiply; }
+.fig::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-print-shadow); mix-blend-mode: lighten; pointer-events: none; }
+.caption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.profile-text .role { font: 600 var(--text-title)/1.3 var(--font-display); letter-spacing: var(--tracking-display); max-width: 34ch; }
+.profile-text .where { margin-top: var(--space-md); color: var(--color-muted); }
+.profile-text .bio { margin-top: var(--space-lg); max-width: 64ch; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.6; }
+.highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--space-xl) 0 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.highlights div { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.highlights div + div { padding-left: var(--space-md); border-left: var(--rule-hair) solid var(--color-rule-2); }
+.highlights dt { font-size: var(--text-sm); color: var(--color-muted); }
+.highlights dd { margin: var(--space-2xs) 0 0; font: 600 var(--text-2xl)/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
 
-  /* Tech stack */
-  .stack { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
-  .stack li {
-    width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px;
-    background: var(--tile); border: 1px solid var(--line); position: relative;
-  }
-  .stack img { width: 26px; height: 26px; }
-  .stack li::after {
-    content: attr(data-name); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
-    background: var(--text); color: var(--bg); font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
-    opacity: 0; pointer-events: none; transition: opacity .15s ease;
-  }
-  .stack li:hover::after { opacity: 1; }
-  .skills { list-style: none; margin: 10px 0 0; padding: 0; color: var(--muted); font-size: .92rem; }
-  .skills li { margin-bottom: 8px; }
-  .skills b { color: var(--text); font-weight: 600; }
-  .job .intro { margin: 8px 0 0; color: var(--muted); }
+/* Experience: a drawing register */
+.register { list-style: none; margin: 0; padding: 0; }
+.job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.job:first-child { padding-top: 0; }
+.job .when { font-size: var(--text-sm); color: var(--color-ink-2); }
+.job h3 { margin: 0; }
+.job .co { margin-top: var(--space-xs); color: var(--color-muted); }
+.job .co span { display: block; }
+.job .intro { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 70ch; }
+.job ul { margin: var(--space-md) 0 0; padding-left: var(--space-lg); color: var(--color-ink-2); max-width: 76ch; }
+.job li { margin-bottom: var(--space-xs); padding-left: var(--space-2xs); }
+.job li::marker { color: var(--color-muted); }
+details { margin-top: var(--space-sm); }
+summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; list-style: none; }
+summary:hover { text-decoration-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "Show more"; }
+details[open] summary::before { content: "Show less"; }
+details h4 { margin: var(--space-xl) 0 var(--space-xs); font-size: var(--text-lg); }
+details h4 + ul { margin-top: var(--space-xs); }
 
-  /* Experience */
-  .job { padding: 18px 0; border-top: 1px solid var(--line); }
-  .job:first-of-type { border-top: 0; padding-top: 0; }
-  .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-  .job h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-  .job .co { color: var(--muted); font-size: .9rem; }
-  .job .when { color: var(--faint); font-size: .82rem; white-space: nowrap; }
-  .job ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
-  .job li { margin-bottom: 6px; }
-  .job li::marker { color: var(--accent); }
-  .job li b { color: var(--text); font-weight: 600; }
-  details { margin-top: 4px; }
-  summary { cursor: pointer; font-size: .85rem; color: var(--accent); list-style: none; display: inline-block; }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "+ Show more"; }
-  details[open] summary::before { content: "− Show less"; }
-  details h4 { margin: 12px 0 0; font-size: .85rem; font-weight: 600; }
+/* One project opened as a case */
+.case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: var(--rule-hair) solid var(--color-rule); }
+.case > div { padding: var(--space-xl); }
+.case > div + div { border-left: var(--rule-heavy) solid var(--color-rule); display: grid; align-content: space-between; gap: var(--space-lg); }
+.case h3 { font-size: var(--text-2xl); }
+.case p { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 56ch; font-size: var(--text-lg); }
+.spec { list-style: none; margin: 0; padding: 0; }
+.spec li { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.spec li:first-child { border-top: var(--rule-hair) solid var(--color-rule-2); }
+.spec .k { color: var(--color-muted); font-size: var(--text-sm); }
+.links-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
-  /* List rows (certs, education) */
-  .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .93rem; }
-  .rows li:first-child { border-top: 0; }
-  .rows a { text-decoration: none; font-weight: 500; }
-  .rows a:hover { color: var(--accent); }
-  .rows .meta { color: var(--faint); font-size: .85rem; white-space: nowrap; text-align: right; }
-  .rows .sub { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; }
+/* What I do: strengths as a list, the stack as a keylined sheet */
+.skills-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
+.strengths { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--gap-columns); }
+.strengths li { break-inside: avoid; padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); font-size: var(--text-sm); }
+.subhead { font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); margin-bottom: var(--space-md); }
+.stack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-rule); border-left: var(--rule-hair) solid var(--color-rule); }
+.stack li { display: flex; align-items: center; gap: var(--space-sm); min-height: 56px; padding: var(--space-sm) var(--space-md); border-right: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.stack img { width: 22px; height: 22px; flex-shrink: 0; filter: var(--icon-filter); }
+.skills { list-style: none; margin: var(--space-md) 0 0; padding: 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.skills li { padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 
-  /* Project */
-  .project { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .project-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .project h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-  .project p { margin: 6px 0 10px; color: var(--muted); font-size: .92rem; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tags span { background: var(--chip-bg); color: var(--chip-text); font-size: .75rem; font-weight: 500; padding: 2px 9px; border-radius: 999px; }
+/* Certifications and education: a register table */
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
+.table th { text-align: left; font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-heavy) solid var(--color-rule); }
+.table td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); vertical-align: top; }
+.table td:first-child { font-weight: 500; }
+.table td.num, .table th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.table .sub { display: block; font-weight: 400; color: var(--color-muted); font-size: var(--text-sm); }
+.edu { margin-top: var(--space-2xl); }
 
-  /* Footer */
-  footer { margin: 64px 0 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; color: var(--faint); font-size: .85rem; }
-  footer .links { display: flex; gap: 8px; }
+/* Footer: a statement */
+footer { margin-top: var(--section-gap); padding-block: var(--space-3xl) var(--space-2xl); border-top: var(--rule-heavy) solid var(--color-rule); background: var(--color-paper-3); }
+.closing { font: 600 var(--text-display-s)/1.02 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; max-width: 18ch; text-wrap: balance; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); color: var(--color-ink-2); font-size: var(--text-sm); }
+.foot-links { display: flex; gap: var(--space-xs); }
 
-  /* Resume dialog */
-  dialog { border: 1px solid var(--line); border-radius: 14px; padding: 24px; width: 360px; max-width: 92vw; background: var(--bg); color: var(--text); }
-  dialog::backdrop { background: rgb(5 10 20 / .55); }
-  dialog h3 { margin: 0 0 4px; font-size: 1.15rem; }
-  dialog p { margin: 0 0 10px; color: var(--muted); font-size: .88rem; }
-  dialog label { display: block; margin: 12px 0 5px; font-size: .85rem; font-weight: 500; }
-  dialog input { width: 100%; height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
-  dialog input:focus { border-color: var(--accent); outline: none; }
-  .dialog-actions { display: flex; gap: 8px; margin-top: 18px; }
-  .dialog-actions .btn { flex: 1; justify-content: center; }
-  .form-error { color: #c0392b; font-size: .85rem; min-height: 1.2em; margin: 8px 0 0; }
-  [data-theme="dark"] .form-error { color: var(--accent); }
+/* Resume request: a title block */
+dialog { border: var(--rule-hair) solid var(--color-rule); border-radius: 0; padding: 0; width: 440px; max-width: 92vw; background: var(--color-paper); color: var(--color-ink); }
+dialog::backdrop { background: var(--color-backdrop); }
+.tb-head { padding: var(--space-lg); border-bottom: var(--rule-heavy) solid var(--color-rule); }
+.tb-head h3 { font-size: var(--text-xl); }
+.tb-head p { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
+.tb-cells { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cell { padding: var(--space-sm) var(--space-md) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.cell:nth-child(odd) { border-right: var(--rule-hair) solid var(--color-rule-2); }
+.cell label { display: block; font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); margin-bottom: var(--space-2xs); }
+.cell input { width: 100%; min-height: 44px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 0; background: var(--color-paper-2); color: var(--color-ink); font: inherit; }
+.cell input:hover { border-color: var(--color-rule); }
+.cell input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.form-error { min-height: 1.4em; margin: var(--space-sm) var(--space-md) 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+.dialog-actions { display: flex; gap: var(--space-xs); padding: var(--space-md); }
+.dialog-actions .btn { flex: 1; justify-content: center; }
+.tb-foot { padding: 0 var(--space-md) var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 
-  @media (max-width: 560px) {
-    .hero { flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 30px; }
-    h1 { font-size: 1.75rem; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .rows li { flex-direction: column; gap: 2px; }
-    .rows .meta { text-align: left; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; }
+  .section-head, .profile, .skills-grid, .case, .job { grid-template-columns: minmax(0, 1fr); }
+  .section-head p { justify-self: start; }
+  .profile { gap: var(--space-xl); }
+  .fig { max-width: 320px; }
+  .case > div + div { border-left: 0; border-top: var(--rule-heavy) solid var(--color-rule); }
+  .job { gap: var(--space-xs); }
+  .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .highlights div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .nav-links .hide-s { display: none; }
+  .hero { min-height: 0; padding-block: var(--space-3xl) var(--space-xl); }
+  .career { margin-top: var(--space-2xl); }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 64px; --section-gap: 72px; --gap-columns: 16px; }
+  .strengths { columns: 1; }
+  .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-cells { grid-template-columns: minmax(0, 1fr); }
+  .cell:nth-child(odd) { border-right: 0; }
+  .table th:nth-child(2), .table td:nth-child(2) { display: none; }
+  .case > div { padding: var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="logo" href="#top" id="top">Ameer<span>.</span></a>
-    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="#top" id="top">Ameer.</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a class="hide-s" href="#h-work">Experience</a>
+      <a class="hide-s" href="#h-certs">Certifications</a>
+      <a href="mailto:ameer.suhail@ymail.com">Email</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
-  </header>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <div class="hero">
-      <img class="avatar" src="./assets/images/profile_pic.jpg" alt="Portrait of Ameer Suhail" width="96" height="96" fetchpriority="high" />
-      <div>
-        <h1>Ameer Suhail</h1>
-        <p class="role">Senior Cloud &amp; DevSecOps Architect | Azure &amp; AWS<br />Cloud Security, Kubernetes, Terraform, GitOps and Platform Engineering</p>
-        <span class="status"><span class="dot" aria-hidden="true"></span>India · Open to international roles (visa sponsorship required)</span>
+<main>
+  <section class="hero container" aria-labelledby="h-name">
+    <h1 id="h-name">Ameer Suhail</h1>
+    <p class="lead">Senior Cloud &amp; DevSecOps Architect | Azure &amp; AWS</p>
+    <div class="actions">
+      <button class="btn btn--primary" id="resume-button" type="button" aria-haspopup="dialog">Get my resume</button>
+      <a class="btn" href="mailto:ameer.suhail@ymail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email</a>
+      <a class="icon-btn" href="https://in.linkedin.com/in/ameersuhail-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a class="icon-btn" href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+    </div>
+    <div class="career" aria-label="Career span">
+      <p class="career-value"><b>9+ yrs</b><span>IT experience</span></p>
+      <div class="dim" aria-hidden="true"></div>
+      <p class="dim-ext"><span class="num">Jul 2017</span><span class="num">Present</span></p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="h-profile">
+    <div class="section-head">
+      <h2 id="h-profile">Profile</h2>
+      <p>India. Open to international roles (visa sponsorship required)</p>
+    </div>
+    <div class="profile">
+      <figure class="fig"><img src="./assets/images/profile_pic.jpg" alt="Portrait of Ameer Suhail" width="480" height="600" /></figure>
+      <div class="profile-text">
+        <p class="role">Cloud Security, Kubernetes, Terraform, GitOps and Platform Engineering</p>
+        <div class="bio">
+          <p>Senior Cloud and DevSecOps Architect with 9+ years of IT experience, including 6.5+ years architecting, securing and modernizing enterprise platforms across <strong>Azure, AWS and GCP</strong>. <strong>Azure Solutions Architect Expert (AZ-305)</strong>, currently leading a team of 15 that supports 11 application teams in <strong>ISO 27001 and SOC 2</strong>-audited banking and insurance environments, including a global reinsurance client. Secures cloud networks and infrastructure with private-only Azure applications and policy-as-code guardrails across Azure, AWS and GCP. Accelerated ML delivery by <strong>40%</strong>, reduced MTTR by <strong>35%</strong> and delivered <strong>zero-downtime cloud migrations</strong>.</p>
+        </div>
+        <dl class="highlights" aria-label="Highlights">
+          <div><dt>IT experience</dt><dd>9+ yrs</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>6.5+ yrs</dd></div>
+          <div><dt>Engineers led</dt><dd>15</dd></div>
+          <div><dt>Active certifications</dt><dd>4</dd></div>
+        </dl>
       </div>
     </div>
+  </section>
 
-    <div class="bio">
-      <p>Senior Cloud and DevSecOps Architect with 9+ years of IT experience, including 6.5+ years architecting, securing and modernizing enterprise platforms across <strong>Azure, AWS and GCP</strong>. <strong>Azure Solutions Architect Expert (AZ-305)</strong>, currently leading a team of 15 that supports 11 application teams in <strong>ISO 27001 and SOC 2</strong>-audited banking and insurance environments, including a global reinsurance client. Secures cloud networks and infrastructure with private-only Azure applications and policy-as-code guardrails across Azure, AWS and GCP. Accelerated ML delivery by <strong>40%</strong>, reduced MTTR by <strong>35%</strong> and delivered <strong>zero-downtime cloud migrations</strong>.</p>
+  <section class="section container" aria-labelledby="h-work">
+    <div class="section-head">
+      <h2 id="h-work">Experience</h2>
+      <p>Four roles, newest first.</p>
     </div>
+    <ol class="register">
+        <li class="job">
+          <p class="when num">Nov 2024 to Present</p>
+          <div>
+            <h3>Senior Technical Lead, DevSecOps Engineering</h3>
+            <p class="co"><span>HCL Tech, Chennai</span><span>Client: global reinsurance company (APAC and EMEA)</span></p>
+                  <p class="intro">Technical lead for the architecture and delivery of DevSecOps, cloud security, cloud platform and MLOps work on enterprise Azure programs spanning data engineering, AI/LLM services and multi-environment application platforms.</p>
+          <ul>
+            <li>Led and mentored a cross-functional team of 15 DevOps engineers, developers and QA engineers supporting 11 application teams, coordinating with 20 additional regional stakeholders across the US, Canada, EMEA and APAC on technical design, security approvals, release planning and production cutovers across four environments.</li>
+            <li>Accelerated ML delivery cycles by 40% and improved platform reliability by designing, deploying and administering scalable MLOps infrastructure on Azure Kubernetes Service, with Argo CD-based GitOps, Datadog observability and reusable Kustomize manifests for cluster administration, workload deployments, namespaces, application environments and private endpoint configurations.</li>
+            <li>Set up AWS and Azure landing zones: an AWS Organizations hierarchy from the root account to OUs per business unit and environment, and the matching Azure hierarchy of management groups per business unit and environment subscriptions.</li>
+            <li>Designed private-only Azure networking for internal applications: closed web apps and back-end services inside VNets with private endpoints, restricting access to the internal corporate network.</li>
+            <li>Implemented encryption at rest with customer-managed keys in Azure Key Vault, keeping key control and rotation with the client.</li>
+            <li>Improved MTTR by 35% by establishing a centralized monitoring framework with Azure Monitor and AWS CloudWatch dashboards and alerts.</li>
+          </ul>
+          <details>
+            <summary></summary>
+            <h4>Architecture and Platform</h4>
+            <ul>
+              <li>Architected an end-to-end Azure data platform with Terraform that met security governance requirements and prevented data exfiltration: data from SCCM, Visual Studio, ServiceNow and antivirus consoles flows through Azure Data Factory into a Storage Account over a VNet-isolated path (public and private Azure Integration Runtimes), then a two-stage SQL Server ETL into Power BI.</li>
+              <li>Designed a Databricks big-data architecture with isolated LAB/PRP and UAT/PRD environments for the business-built insurance pricing model (Python code in Databricks), enforcing code vulnerability and quality scanning to standardize deployments and strengthen compliance.</li>
+              <li>Improved data transformation throughput by 40% by building Medallion Architecture pipelines (bronze, silver, gold) with Databricks jobs triggered from Azure DevOps CI/CD, automating ETL workflows.</li>
+            </ul>
+            <h4>Security and Governance</h4>
+            <ul>
+              <li>Implemented and maintained security controls in ISO 27001 and SOC 2-audited banking and insurance environments.</li>
+              <li>Secured all external-facing applications behind Azure Front Door with WAF policies (managed rule set 2.2) and DDoS protection, tuning rules and verifying coverage in production.</li>
+              <li>Removed public exposure of back-end services by enforcing zero-trust access and DNS security with Microsoft Entra ID, RBAC and least privilege, Private Link, private endpoints and Private DNS zones.</li>
+              <li>Implemented policy-as-code governance for cloud FinOps and security using Azure Policy, AWS Service Control Policies and Google Cloud Organization Policy, restricting oversized non-production compute, enforcing guardrails across subscriptions and accounts, and controlling cloud costs.</li>
+              <li>Embedded security scanning in CI/CD pipelines: Fortify (SAST), JFrog Xray (SCA and container image scanning), Teamscale (code quality), tfsec (Terraform security checks) and secret scanning, with approval-gated releases; hardened containers on AKS, EKS and GKE with non-root images and only required ports open via Kustomize.</li>
+              <li>Managed application secrets, keys and certificates in Azure Key Vault, with RBAC and private endpoint access.</li>
+              <li>Integrated Azure Key Vault with Azure DevOps pipelines to remove hard-coded secrets from code and variable groups.</li>
+              <li>Ran end-to-end vulnerability management, triaging scanner and Defender for Cloud findings, tracking remediation with application teams and coordinating external penetration tests through fix and retest.</li>
+              <li>Handled production security incidents end to end: when Microsoft Defender real-time protection flagged threats in code, VMs or infrastructure, isolated the affected resource, ran advanced Defender scans, assessed data for recovery, rebuilt clean VMs, redeployed the application and restored service, then contributed to post-incident reports (for example, an IIS CVE on a production web server).</li>
+            </ul>
+            <h4>Automation and Observability</h4>
+            <ul>
+              <li>Reduced manual effort by 50% by documenting repeatable migration runbooks and automating environment setup, enabling reuse on future migrations.</li>
+              <li>Eliminated manual setup and delivered consistent deployments across environments by automating infrastructure provisioning with reusable Terraform modules in Azure DevOps pipelines across Azure, AWS and GCP.</li>
+              <li>Automated the Azure Data Factory CI/CD pipeline (build validates ADF ARM templates; release deploys a controlled ARM template package), enabling consistent, low-risk promotion from lower to higher environments.</li>
+              <li>Configured AI-based monitoring for AKS with Datadog as a reusable setup built for company-wide adoption, and set up Azure Monitor AI-based monitoring, extending observability toward AIOps.</li>
+            </ul>
+            <h4>Key Projects</h4>
+            <ul>
+              <li><b>MRA GPT, Azure AI and Databricks:</b> Automated Azure Databricks ETL deployments through Azure DevOps bundle jobs, standardizing release promotion and improving delivery speed.</li>
+              <li><b>Ring, Azure Platform Engineering:</b> Customized reusable Terraform modules to meet application infrastructure requirements and implemented approval-gated CI/CD pipelines, accelerating delivery across multiple application teams.</li>
+              <li><b>Supersonic and Trace, MLOps and LLM:</b> Integrated LLM services with a Python backend and deployed Redis caching on AKS to reduce repeated processing, improve application performance and accelerate ML delivery.</li>
+              <li><b>SPIRE, Azure Data Platform:</b> Designed Azure Data Factory pipelines to ingest data from multiple on-premises and cloud sources into Azure Storage and Azure SQL through secured public and private integration runtimes.</li>
+            </ul>
+          </details>
+      
+          </div>
+        </li>
+        <li class="job">
+          <p class="when num">Oct 2022 to Jul 2024</p>
+          <div>
+            <h3>IT Analyst, DevOps Engineer</h3>
+            <p class="co"><span>Tata Consultancy Services, Chennai</span></p>
+                  <ul>
+            <li>Achieved zero downtime migrating a Python backend and SQL database from on-premises to Azure Web Apps and Azure SQL using a blue-green deployment strategy.</li>
+            <li>Reduced deployment time by 40% and improved reliability by migrating 20+ static real-estate websites from TFVC and on-premises servers to Git and Azure Web Apps with isolated non-production and production slots.</li>
+            <li>Built a single CI/CD pipeline for both infrastructure and code for the IndexPI real-estate application (PHP backend, Apache frontend): builds the code, runs Terraform plan and apply, then deploys the application to that infrastructure.</li>
+            <li>Shortened release cycles by 30% by building YAML CI/CD pipelines for Flutter (Dart) mobile apps that automate APK and IPA builds and publish to Apple App Store Connect and Firebase App Distribution, with the apps’ backend APIs published and managed through Azure API Management.</li>
+          </ul>
+          <details>
+            <summary></summary>
+            <ul>
+              <li>Improved collaboration and deployment efficiency by 20% by converting classic pipelines to YAML and migrating repositories and pipelines from Azure DevOps to GitHub Actions for deployments to Azure and AWS.</li>
+              <li>Automated infrastructure provisioning with Terraform on Azure and AWS, standardizing compute, storage and networking across DEV, QA, UAT and PROD.</li>
+              <li>Managed secrets and encryption keys on Google Cloud with Secret Manager and Cloud KMS.</li>
+              <li>Embedded SonarQube Cloud in pipelines for automated code quality and vulnerability scanning, enforcing DevSecOps compliance at reduced cost.</li>
+              <li>Deployed all IndexPI monitoring end to end as code with Terraform, integrating AWS CloudWatch to track hit counts, server load and PHP metrics and giving the team proactive performance visibility.</li>
+            </ul>
+          </details>
+      
+          </div>
+        </li>
+        <li class="job">
+          <p class="when num">Jan 2020 to Oct 2022</p>
+          <div>
+            <h3>DevOps Engineer</h3>
+            <p class="co"><span>PrideTech India, Chennai</span></p>
+                  <ul>
+            <li>Modernized Launch ATS from Rancher-managed Kubernetes on Amazon EC2 to Amazon ECS using reusable Terraform modules and blue-green deployment; migrated MongoDB to Amazon DocumentDB using AWS DMS full-load and change-data-capture replication, maintaining data integrity during the controlled production cutover.</li>
+            <li>Sustained 99.9% uptime for critical network components by optimizing AWS services (EC2, ELB, IAM, S3, RDS, VPC, Route 53, CloudFront, CloudWatch, CloudFormation) for high availability, scalability and reliability, with S3, EBS and EFS storage.</li>
+            <li>Set up the infrastructure and installed an ELK Stack cloud server (Elasticsearch, Logstash, Kibana), feeding it data from Rancher-managed Kubernetes on EC2 and the Launch ATS applications.</li>
+          </ul>
+          <details>
+            <summary></summary>
+            <h4>AWS Platform and Migration</h4>
+            <ul>
+              <li>Improved application uptime by 25% by driving performance and reliability improvements for the Launch ATS and Launch VMS applications on AWS.</li>
+              <li>Cut infrastructure costs by 50% by automating an OpenVPN deployment on EC2 with Terraform, alongside CloudWatch alarms and EBS/S3 storage management, eliminating license costs.</li>
+              <li>Automated MongoDB backups from EC2 to S3 with Bash scripts (compression, encryption, 7-day retention), delivering secure, cost-effective data protection.</li>
+              <li>Migrated VMware VMs to AWS using Server Migration Service (SMS) and VM Import, improving cloud efficiency.</li>
+              <li>Enforced RBAC and least privilege access by configuring and maintaining IAM policies across AWS accounts.</li>
+              <li>Managed secrets and encryption keys on AWS with Secrets Manager and KMS.</li>
+            </ul>
+            <h4>Microsoft 365 and Endpoint Security</h4>
+            <ul>
+              <li>Reduced data-related incidents by 20% by designing and implementing Microsoft DLP policies on Microsoft 365, and implemented Azure monitoring that achieved 99% incident detection across email, OneDrive and SharePoint.</li>
+              <li>Secured Microsoft 365 identities with Entra ID Conditional Access and Entra ID Protection risk-based sign-in and user-risk policies.</li>
+              <li>Configured email and threat protection with Defender for Office 365 and Exchange Online Protection, investigated incidents in Microsoft Defender XDR, and used Microsoft Sentinel for log collection, alerting and threat detection.</li>
+              <li>Implemented Microsoft Purview sensitivity labels and retention policies across Microsoft 365, extending data protection alongside DLP.</li>
+              <li>Reduced device configuration time by 20% and strengthened security compliance by configuring corporate machine policies with Intune (MDM and EDR setup) and Azure; independently managed software and feature updates for 750+ devices.</li>
+            </ul>
+            <h4>Operations and Collaboration</h4>
+            <ul>
+              <li>Integrated Prometheus with Microsoft Entra ID (Azure AD) sign-in logs and built Grafana dashboards for user-activity monitoring; implemented business-required domain setups in Active Directory to improve management and operational oversight.</li>
+              <li>Collaborated with cross-functional teams to adopt DevOps methodologies, reducing deployment cycles; authored and standardized SOPs and training for troubleshooting and deployment, improving team performance and operational consistency.</li>
+              <li>Reduced issue response time by 15% through disciplined ticket handling and change management.</li>
+            </ul>
+          </details>
+      
+          </div>
+        </li>
+        <li class="job">
+          <p class="when num">Jul 2017 to Jan 2020</p>
+          <div>
+            <h3>Service Desk Engineer to Team Lead</h3>
+            <p class="co"><span>Alchemy Techsol and Future Focus Infotech</span><span>Client: Virtusa</span></p>
+                  <ul>
+            <li>Delivered L1 to L3 support, incident root-cause analysis, escalations, and SLA-driven resolution; led and mentored junior engineers.</li>
+          </ul>
+      
+          </div>
+        </li>
+    </ol>
+  </section>
 
-    <div class="actions">
-      <button class="btn primary" id="resume-button" type="button" aria-haspopup="dialog">
-        Get my resume
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </button>
-      <a class="btn" href="mailto:ameer.suhail@ymail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Email
-      </a>
-      <a class="icon-btn" href="https://in.linkedin.com/in/ameersuhail-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-      </a>
-      <a class="icon-btn" href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>
-      </a>
+  <section class="section container" aria-labelledby="h-projects">
+    <div class="section-head">
+      <h2 id="h-projects">Projects</h2>
+      <p><a href="https://github.com/jasuhail?tab=repositories" target="_blank" rel="noopener noreferrer">View all</a></p>
     </div>
+    <article class="case">
+      <div>
+        <h3>OpenVPN on AWS with Terraform</h3>
+        <p>Built a reusable Terraform setup that provides a personal OpenVPN server on AWS in any chosen region in about 5 minutes, replacing manual configuration with repeatable infrastructure as code.</p>
+      </div>
+      <div>
+        <ul class="spec">
+          <li><span class="k">Built with</span><span>Terraform</span></li>
+          <li><span class="k">Runs on</span><span>AWS</span></li>
+          <li><span class="k">Serves</span><span>OpenVPN</span></li>
+        </ul>
+        <div class="links-row">
+          <a class="btn" href="https://github.com/jasuhail/Aws_openvpn_regionwise" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg> View source</a>
+        </div>
+      </div>
+    </article>
+  </section>
 
-    <div class="stats" aria-label="Highlights">
-      <div class="stat"><b>9+ yrs</b><span>IT experience</span></div>
-      <div class="stat"><b>6.5+ yrs</b><span>Cloud and DevOps</span></div>
-      <div class="stat"><b>15</b><span>Engineers led</span></div>
-      <div class="stat"><b>4</b><span>Active certifications</span></div>
-    </div>
-
-    <section aria-labelledby="h-core">
-      <h2 id="h-core">Core strengths</h2>
-      <div class="tags"><span>Cloud Architecture and Migration</span><span>Landing Zones and Hybrid Connectivity</span><span>High Availability and Disaster Recovery</span><span>Well-Architected Framework</span><span>Kubernetes Platform Engineering</span><span>DevSecOps and Policy-as-Code</span><span>Cloud Security and Governance</span><span>Network and Infrastructure Security</span><span>WAF, DDoS and Zero Trust</span><span>Vulnerability Management and Penetration Testing</span><span>Incident Response</span><span>Microsoft 365 Security</span><span>Intune MDM and EDR</span><span>ISO 27001 and SOC 2</span><span>FinOps</span><span>MLOps and Data Platforms</span><span>Observability and SRE</span><span>Technical Leadership and Mentoring</span></div>
-    </section>
-
-    <section aria-labelledby="h-stack">
+  <div class="band">
+  <section class="section container" aria-labelledby="h-stack">
+    <div class="section-head">
       <h2 id="h-stack">Tech stack</h2>
-      <ul class="stack">
-        <li data-name="Microsoft Azure"><img src="./assets/icons/azure.svg" alt="Microsoft Azure" width="26" height="26" /></li>
-        <li data-name="AWS"><img src="./assets/icons/amazonwebservices.svg" alt="AWS" width="26" height="26" /></li>
-        <li data-name="Google Cloud"><img src="./assets/icons/googlecloud.svg" alt="Google Cloud" width="26" height="26" /></li>
-        <li data-name="Kubernetes"><img src="./assets/icons/kubernetes.svg" alt="Kubernetes" width="26" height="26" /></li>
-        <li data-name="Rancher"><img src="./assets/icons/rancher.svg" alt="Rancher" width="26" height="26" /></li>
-        <li data-name="Terraform"><img src="./assets/icons/terraform.svg" alt="Terraform" width="26" height="26" /></li>
-        <li data-name="Ansible"><img src="./assets/icons/ansible.svg" alt="Ansible" width="26" height="26" /></li>
-        <li data-name="Docker"><img src="./assets/icons/docker.svg" alt="Docker" width="26" height="26" /></li>
-        <li data-name="Helm"><img src="./assets/icons/helm.svg" alt="Helm" width="26" height="26" /></li>
-        <li data-name="Argo CD"><img src="./assets/icons/argocd.svg" alt="Argo CD" width="26" height="26" /></li>
-        <li data-name="Azure DevOps"><img src="./assets/icons/azuredevops.svg" alt="Azure DevOps" width="26" height="26" /></li>
-        <li data-name="GitHub Actions"><img src="./assets/icons/githubactions.svg" alt="GitHub Actions" width="26" height="26" /></li>
-        <li data-name="Jenkins"><img src="./assets/icons/jenkins.svg" alt="Jenkins" width="26" height="26" /></li>
-        <li data-name="SonarQube"><img src="./assets/icons/sonarqube.svg" alt="SonarQube" width="26" height="26" /></li>
-        <li data-name="Datadog"><img src="./assets/icons/datadog.svg" alt="Datadog" width="26" height="26" /></li>
-        <li data-name="Prometheus"><img src="./assets/icons/prometheus.svg" alt="Prometheus" width="26" height="26" /></li>
-        <li data-name="Grafana"><img src="./assets/icons/grafana.svg" alt="Grafana" width="26" height="26" /></li>
-        <li data-name="Python"><img src="./assets/icons/python.svg" alt="Python" width="26" height="26" /></li>
-      </ul>
-      <details>
-        <summary></summary>
-        <ul class="skills">
+      <p>Core strengths, and the tools behind them.</p>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <h3 class="subhead" id="h-core">Core strengths</h3>
+        <ul class="strengths"><li>Cloud Architecture and Migration</li><li>Landing Zones and Hybrid Connectivity</li><li>High Availability and Disaster Recovery</li><li>Well-Architected Framework</li><li>Kubernetes Platform Engineering</li><li>DevSecOps and Policy-as-Code</li><li>Cloud Security and Governance</li><li>Network and Infrastructure Security</li><li>WAF, DDoS and Zero Trust</li><li>Vulnerability Management and Penetration Testing</li><li>Incident Response</li><li>Microsoft 365 Security</li><li>Intune MDM and EDR</li><li>ISO 27001 and SOC 2</li><li>FinOps</li><li>MLOps and Data Platforms</li><li>Observability and SRE</li><li>Technical Leadership and Mentoring</li></ul>
+      </div>
+      <div>
+        <ul class="stack">
+          <li><img src="./assets/icons/azure.svg" alt="" width="22" height="22" loading="lazy" />Microsoft Azure</li>
+          <li><img src="./assets/icons/amazonwebservices.svg" alt="" width="22" height="22" loading="lazy" />AWS</li>
+          <li><img src="./assets/icons/googlecloud.svg" alt="" width="22" height="22" loading="lazy" />Google Cloud</li>
+          <li><img src="./assets/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy" />Kubernetes</li>
+          <li><img src="./assets/icons/rancher.svg" alt="" width="22" height="22" loading="lazy" />Rancher</li>
+          <li><img src="./assets/icons/terraform.svg" alt="" width="22" height="22" loading="lazy" />Terraform</li>
+          <li><img src="./assets/icons/ansible.svg" alt="" width="22" height="22" loading="lazy" />Ansible</li>
+          <li><img src="./assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy" />Docker</li>
+          <li><img src="./assets/icons/helm.svg" alt="" width="22" height="22" loading="lazy" />Helm</li>
+          <li><img src="./assets/icons/argocd.svg" alt="" width="22" height="22" loading="lazy" />Argo CD</li>
+          <li><img src="./assets/icons/azuredevops.svg" alt="" width="22" height="22" loading="lazy" />Azure DevOps</li>
+          <li><img src="./assets/icons/githubactions.svg" alt="" width="22" height="22" loading="lazy" />GitHub Actions</li>
+          <li><img src="./assets/icons/jenkins.svg" alt="" width="22" height="22" loading="lazy" />Jenkins</li>
+          <li><img src="./assets/icons/sonarqube.svg" alt="" width="22" height="22" loading="lazy" />SonarQube</li>
+          <li><img src="./assets/icons/datadog.svg" alt="" width="22" height="22" loading="lazy" />Datadog</li>
+          <li><img src="./assets/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy" />Prometheus</li>
+          <li><img src="./assets/icons/grafana.svg" alt="" width="22" height="22" loading="lazy" />Grafana</li>
+          <li><img src="./assets/icons/python.svg" alt="" width="22" height="22" loading="lazy" />Python</li>
+        </ul>
+        <details>
+          <summary></summary>
+          <ul class="skills">
           <li><b>Azure:</b> AKS, Azure AI Foundry, Azure OpenAI (GPT models), Azure AI Search, Azure SQL, Cosmos DB, Azure DevOps, App Service, Private Link, Microsoft Entra ID, Azure Policy, Defender for Cloud, Key Vault, Azure Front Door, Azure WAF, DDoS Protection, Private DNS</li>
           <li><b>AWS:</b> EKS, ECS, Lambda, Amazon Bedrock, SageMaker, RDS, Aurora, DynamoDB, DocumentDB, Transit Gateway, Direct Connect, IAM, KMS, Secrets Manager, GuardDuty, CloudTrail, AWS Config</li>
           <li><b>Google Cloud:</b> GKE, Vertex AI, Cloud SQL, BigQuery, Organization Policy, Secret Manager, Cloud KMS</li>
@@ -310,197 +555,71 @@
           <li><b>Scripting:</b> Bash, PowerShell, Python</li>
           <li><b>Operating Systems:</b> Linux, Windows Server, macOS, VMware</li>
         </ul>
-      </details>
-    </section>
-
-    <section aria-labelledby="h-work">
-      <h2 id="h-work">Experience <span class="count">/ 4</span></h2>
-
-      <article class="job">
-        <div class="job-head">
-          <div><h3>Senior Technical Lead, DevSecOps Engineering</h3><span class="co">HCL Tech · Chennai · Client: global reinsurance company (APAC and EMEA)</span></div>
-          <span class="when">Nov 2024 – Present</span>
-        </div>
-        <p class="intro">Technical lead for the architecture and delivery of DevSecOps, cloud security, cloud platform and MLOps work on enterprise Azure programs spanning data engineering, AI/LLM services and multi-environment application platforms.</p>
-        <ul>
-          <li>Led and mentored a cross-functional team of 15 DevOps engineers, developers and QA engineers supporting 11 application teams, coordinating with 20 additional regional stakeholders across the US, Canada, EMEA and APAC on technical design, security approvals, release planning and production cutovers across four environments.</li>
-          <li>Accelerated ML delivery cycles by 40% and improved platform reliability by designing, deploying and administering scalable MLOps infrastructure on Azure Kubernetes Service, with Argo CD-based GitOps, Datadog observability and reusable Kustomize manifests for cluster administration, workload deployments, namespaces, application environments and private endpoint configurations.</li>
-          <li>Set up AWS and Azure landing zones: an AWS Organizations hierarchy from the root account to OUs per business unit and environment, and the matching Azure hierarchy of management groups per business unit and environment subscriptions.</li>
-          <li>Designed private-only Azure networking for internal applications: closed web apps and back-end services inside VNets with private endpoints, restricting access to the internal corporate network.</li>
-          <li>Implemented encryption at rest with customer-managed keys in Azure Key Vault, keeping key control and rotation with the client.</li>
-          <li>Improved MTTR by 35% by establishing a centralized monitoring framework with Azure Monitor and AWS CloudWatch dashboards and alerts.</li>
-        </ul>
-        <details>
-          <summary></summary>
-          <h4>Architecture and Platform</h4>
-          <ul>
-            <li>Architected an end-to-end Azure data platform with Terraform that met security governance requirements and prevented data exfiltration: data from SCCM, Visual Studio, ServiceNow and antivirus consoles flows through Azure Data Factory into a Storage Account over a VNet-isolated path (public and private Azure Integration Runtimes), then a two-stage SQL Server ETL into Power BI.</li>
-            <li>Designed a Databricks big-data architecture with isolated LAB/PRP and UAT/PRD environments for the business-built insurance pricing model (Python code in Databricks), enforcing code vulnerability and quality scanning to standardize deployments and strengthen compliance.</li>
-            <li>Improved data transformation throughput by 40% by building Medallion Architecture pipelines (bronze, silver, gold) with Databricks jobs triggered from Azure DevOps CI/CD, automating ETL workflows.</li>
-          </ul>
-          <h4>Security and Governance</h4>
-          <ul>
-            <li>Implemented and maintained security controls in ISO 27001 and SOC 2-audited banking and insurance environments.</li>
-            <li>Secured all external-facing applications behind Azure Front Door with WAF policies (managed rule set 2.2) and DDoS protection, tuning rules and verifying coverage in production.</li>
-            <li>Removed public exposure of back-end services by enforcing zero-trust access and DNS security with Microsoft Entra ID, RBAC and least privilege, Private Link, private endpoints and Private DNS zones.</li>
-            <li>Implemented policy-as-code governance for cloud FinOps and security using Azure Policy, AWS Service Control Policies and Google Cloud Organization Policy, restricting oversized non-production compute, enforcing guardrails across subscriptions and accounts, and controlling cloud costs.</li>
-            <li>Embedded security scanning in CI/CD pipelines: Fortify (SAST), JFrog Xray (SCA and container image scanning), Teamscale (code quality), tfsec (Terraform security checks) and secret scanning, with approval-gated releases; hardened containers on AKS, EKS and GKE with non-root images and only required ports open via Kustomize.</li>
-            <li>Managed application secrets, keys and certificates in Azure Key Vault, with RBAC and private endpoint access.</li>
-            <li>Integrated Azure Key Vault with Azure DevOps pipelines to remove hard-coded secrets from code and variable groups.</li>
-            <li>Ran end-to-end vulnerability management, triaging scanner and Defender for Cloud findings, tracking remediation with application teams and coordinating external penetration tests through fix and retest.</li>
-            <li>Handled production security incidents end to end: when Microsoft Defender real-time protection flagged threats in code, VMs or infrastructure, isolated the affected resource, ran advanced Defender scans, assessed data for recovery, rebuilt clean VMs, redeployed the application and restored service, then contributed to post-incident reports (for example, an IIS CVE on a production web server).</li>
-          </ul>
-          <h4>Automation and Observability</h4>
-          <ul>
-            <li>Reduced manual effort by 50% by documenting repeatable migration runbooks and automating environment setup, enabling reuse on future migrations.</li>
-            <li>Eliminated manual setup and delivered consistent deployments across environments by automating infrastructure provisioning with reusable Terraform modules in Azure DevOps pipelines across Azure, AWS and GCP.</li>
-            <li>Automated the Azure Data Factory CI/CD pipeline (build validates ADF ARM templates; release deploys a controlled ARM template package), enabling consistent, low-risk promotion from lower to higher environments.</li>
-            <li>Configured AI-based monitoring for AKS with Datadog as a reusable setup built for company-wide adoption, and set up Azure Monitor AI-based monitoring, extending observability toward AIOps.</li>
-          </ul>
-          <h4>Key Projects</h4>
-          <ul>
-            <li><b>MRA GPT, Azure AI and Databricks:</b> Automated Azure Databricks ETL deployments through Azure DevOps bundle jobs, standardizing release promotion and improving delivery speed.</li>
-            <li><b>Ring, Azure Platform Engineering:</b> Customized reusable Terraform modules to meet application infrastructure requirements and implemented approval-gated CI/CD pipelines, accelerating delivery across multiple application teams.</li>
-            <li><b>Supersonic and Trace, MLOps and LLM:</b> Integrated LLM services with a Python backend and deployed Redis caching on AKS to reduce repeated processing, improve application performance and accelerate ML delivery.</li>
-            <li><b>SPIRE, Azure Data Platform:</b> Designed Azure Data Factory pipelines to ingest data from multiple on-premises and cloud sources into Azure Storage and Azure SQL through secured public and private integration runtimes.</li>
-          </ul>
         </details>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <div><h3>IT Analyst, DevOps Engineer</h3><span class="co">Tata Consultancy Services · Chennai</span></div>
-          <span class="when">Oct 2022 – Jul 2024</span>
-        </div>
-        <ul>
-          <li>Achieved zero downtime migrating a Python backend and SQL database from on-premises to Azure Web Apps and Azure SQL using a blue-green deployment strategy.</li>
-          <li>Reduced deployment time by 40% and improved reliability by migrating 20+ static real-estate websites from TFVC and on-premises servers to Git and Azure Web Apps with isolated non-production and production slots.</li>
-          <li>Built a single CI/CD pipeline for both infrastructure and code for the IndexPI real-estate application (PHP backend, Apache frontend): builds the code, runs Terraform plan and apply, then deploys the application to that infrastructure.</li>
-          <li>Shortened release cycles by 30% by building YAML CI/CD pipelines for Flutter (Dart) mobile apps that automate APK and IPA builds and publish to Apple App Store Connect and Firebase App Distribution, with the apps’ backend APIs published and managed through Azure API Management.</li>
-        </ul>
-        <details>
-          <summary></summary>
-          <ul>
-            <li>Improved collaboration and deployment efficiency by 20% by converting classic pipelines to YAML and migrating repositories and pipelines from Azure DevOps to GitHub Actions for deployments to Azure and AWS.</li>
-            <li>Automated infrastructure provisioning with Terraform on Azure and AWS, standardizing compute, storage and networking across DEV, QA, UAT and PROD.</li>
-            <li>Managed secrets and encryption keys on Google Cloud with Secret Manager and Cloud KMS.</li>
-            <li>Embedded SonarQube Cloud in pipelines for automated code quality and vulnerability scanning, enforcing DevSecOps compliance at reduced cost.</li>
-            <li>Deployed all IndexPI monitoring end to end as code with Terraform, integrating AWS CloudWatch to track hit counts, server load and PHP metrics and giving the team proactive performance visibility.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <div><h3>DevOps Engineer</h3><span class="co">PrideTech India · Chennai</span></div>
-          <span class="when">Jan 2020 – Oct 2022</span>
-        </div>
-        <ul>
-          <li>Modernized Launch ATS from Rancher-managed Kubernetes on Amazon EC2 to Amazon ECS using reusable Terraform modules and blue-green deployment; migrated MongoDB to Amazon DocumentDB using AWS DMS full-load and change-data-capture replication, maintaining data integrity during the controlled production cutover.</li>
-          <li>Sustained 99.9% uptime for critical network components by optimizing AWS services (EC2, ELB, IAM, S3, RDS, VPC, Route 53, CloudFront, CloudWatch, CloudFormation) for high availability, scalability and reliability, with S3, EBS and EFS storage.</li>
-          <li>Set up the infrastructure and installed an ELK Stack cloud server (Elasticsearch, Logstash, Kibana), feeding it data from Rancher-managed Kubernetes on EC2 and the Launch ATS applications.</li>
-        </ul>
-        <details>
-          <summary></summary>
-          <h4>AWS Platform and Migration</h4>
-          <ul>
-            <li>Improved application uptime by 25% by driving performance and reliability improvements for the Launch ATS and Launch VMS applications on AWS.</li>
-            <li>Cut infrastructure costs by 50% by automating an OpenVPN deployment on EC2 with Terraform, alongside CloudWatch alarms and EBS/S3 storage management, eliminating license costs.</li>
-            <li>Automated MongoDB backups from EC2 to S3 with Bash scripts (compression, encryption, 7-day retention), delivering secure, cost-effective data protection.</li>
-            <li>Migrated VMware VMs to AWS using Server Migration Service (SMS) and VM Import, improving cloud efficiency.</li>
-            <li>Enforced RBAC and least privilege access by configuring and maintaining IAM policies across AWS accounts.</li>
-            <li>Managed secrets and encryption keys on AWS with Secrets Manager and KMS.</li>
-          </ul>
-          <h4>Microsoft 365 and Endpoint Security</h4>
-          <ul>
-            <li>Reduced data-related incidents by 20% by designing and implementing Microsoft DLP policies on Microsoft 365, and implemented Azure monitoring that achieved 99% incident detection across email, OneDrive and SharePoint.</li>
-            <li>Secured Microsoft 365 identities with Entra ID Conditional Access and Entra ID Protection risk-based sign-in and user-risk policies.</li>
-            <li>Configured email and threat protection with Defender for Office 365 and Exchange Online Protection, investigated incidents in Microsoft Defender XDR, and used Microsoft Sentinel for log collection, alerting and threat detection.</li>
-            <li>Implemented Microsoft Purview sensitivity labels and retention policies across Microsoft 365, extending data protection alongside DLP.</li>
-            <li>Reduced device configuration time by 20% and strengthened security compliance by configuring corporate machine policies with Intune (MDM and EDR setup) and Azure; independently managed software and feature updates for 750+ devices.</li>
-          </ul>
-          <h4>Operations and Collaboration</h4>
-          <ul>
-            <li>Integrated Prometheus with Microsoft Entra ID (Azure AD) sign-in logs and built Grafana dashboards for user-activity monitoring; implemented business-required domain setups in Active Directory to improve management and operational oversight.</li>
-            <li>Collaborated with cross-functional teams to adopt DevOps methodologies, reducing deployment cycles; authored and standardized SOPs and training for troubleshooting and deployment, improving team performance and operational consistency.</li>
-            <li>Reduced issue response time by 15% through disciplined ticket handling and change management.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <div><h3>Service Desk Engineer to Team Lead</h3><span class="co">Alchemy Techsol and Future Focus Infotech · Client: Virtusa</span></div>
-          <span class="when">Jul 2017 – Jan 2020</span>
-        </div>
-        <ul>
-          <li>Delivered L1–L3 support, incident root-cause analysis, escalations, and SLA-driven resolution; led and mentored junior engineers.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section aria-labelledby="h-certs">
-      <h2 id="h-certs">Certifications <span class="count">/ 5</span></h2>
-      <ul class="rows">
-        <li><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/d06971b1e5880024" target="_blank" rel="noopener noreferrer">Azure Solutions Architect Expert (AZ-305)</a><span class="meta">Microsoft · Nov 2026</span></li>
-        <li><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/59c62f63f5c10961" target="_blank" rel="noopener noreferrer">Azure Administrator Associate (AZ-104)</a><span class="meta">Microsoft · Nov 2026</span></li>
-        <li><a href="https://www.credly.com/badges/b1c28514-b916-46d4-93ef-3c9e997aca69/public_url" target="_blank" rel="noopener noreferrer">Security, Compliance, and Identity Fundamentals (SC-900)</a><span class="meta">Microsoft · Apr 2023</span></li>
-        <li><a href="https://www.credly.com/badges/87b96005-ed06-4495-8411-8cb8ee0599a6/public_url" target="_blank" rel="noopener noreferrer">Azure Fundamentals (AZ-900)</a><span class="meta">Microsoft · Apr 2022</span></li>
-        <li><a href="https://www.credly.com/badges/8f220680-10fd-4892-ad97-a12de833fa8e/public_url" target="_blank" rel="noopener noreferrer">AWS Solutions Architect – Associate</a><span class="meta">AWS · Sep 2021 – Sep 2024</span></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects <span class="count">/ 1</span><small><a href="https://github.com/jasuhail?tab=repositories" target="_blank" rel="noopener noreferrer">View all</a></small></h2>
-      <div class="project">
-        <div class="project-head">
-          <h3>OpenVPN on AWS with Terraform</h3>
-          <a class="icon-btn" href="https://github.com/jasuhail/Aws_openvpn_regionwise" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>
-          </a>
-        </div>
-        <p>Built a reusable Terraform setup that provides a personal OpenVPN server on AWS in any chosen region in about 5 minutes, replacing manual configuration with repeatable infrastructure as code.</p>
-        <div class="tags"><span>Terraform</span><span>AWS</span><span>OpenVPN</span></div>
       </div>
-    </section>
+    </div>
+  </section>
+  </div>
 
-    <section aria-labelledby="h-edu">
-      <h2 id="h-edu">Education and languages</h2>
-      <ul class="rows">
-        <li><span>B.Tech, Aeronautical Engineering<span class="sub">Vel Tech Dr. RR &amp; Dr. SR Technical University, Chennai · CGPA 8.09</span></span><span class="meta"></span></li>
-        <li><span>Languages<span class="sub">English, Tamil, Malayalam, Arabic (intermediate reading)</span></span><span class="meta"></span></li>
-      </ul>
-    </section>
-  </main>
+  <section class="section container" aria-labelledby="h-certs">
+    <div class="section-head">
+      <h2 id="h-certs">Certifications</h2>
+      <p>Five certifications, four active.</p>
+    </div>
+    <table class="table">
+      <thead><tr><th scope="col">Certification</th><th scope="col">Issuer</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+            <tr><td><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/d06971b1e5880024" target="_blank" rel="noopener noreferrer">Azure Solutions Architect Expert (AZ-305)</a></td><td>Microsoft</td><td class="num">Nov 2026</td></tr>
+            <tr><td><a href="https://learn.microsoft.com/en-in/users/ameersuhailj/credentials/59c62f63f5c10961" target="_blank" rel="noopener noreferrer">Azure Administrator Associate (AZ-104)</a></td><td>Microsoft</td><td class="num">Nov 2026</td></tr>
+            <tr><td><a href="https://www.credly.com/badges/b1c28514-b916-46d4-93ef-3c9e997aca69/public_url" target="_blank" rel="noopener noreferrer">Security, Compliance, and Identity Fundamentals (SC-900)</a></td><td>Microsoft</td><td class="num">Apr 2023</td></tr>
+            <tr><td><a href="https://www.credly.com/badges/87b96005-ed06-4495-8411-8cb8ee0599a6/public_url" target="_blank" rel="noopener noreferrer">Azure Fundamentals (AZ-900)</a></td><td>Microsoft</td><td class="num">Apr 2022</td></tr>
+            <tr><td><a href="https://www.credly.com/badges/8f220680-10fd-4892-ad97-a12de833fa8e/public_url" target="_blank" rel="noopener noreferrer">AWS Solutions Architect Associate</a></td><td>AWS</td><td class="num">Sep 2021 to Sep 2024</td></tr>
+      </tbody>
+    </table>
+    <div class="edu" aria-labelledby="h-edu">
+      <h3 class="subhead" id="h-edu">Education and languages</h3>
+      <table class="table">
+        <tbody>
+          <tr><td>B.Tech, Aeronautical Engineering<span class="sub">Vel Tech Dr. RR &amp; Dr. SR Technical University, Chennai. CGPA 8.09</span></td></tr>
+          <tr><td>Languages<span class="sub">English, Tamil, Malayalam, Arabic (intermediate reading)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
 
-  <footer>
-    <span>Thanks for stopping by. © <span id="year">2026</span> Ameer Suhail · India</span>
-    <span class="links">
-      <a class="icon-btn" href="mailto:ameer.suhail@ymail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-      <a class="icon-btn" href="https://in.linkedin.com/in/ameersuhail-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-      <a class="icon-btn" href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
-    </span>
-  </footer>
-</div>
+<footer>
+  <div class="container">
+    <p class="closing">Thanks for stopping by.</p>
+    <div class="foot-row">
+      <span>&copy; <span id="year">2026</span> Ameer Suhail, India</span>
+      <span class="foot-links">
+        <a class="icon-btn" href="mailto:ameer.suhail@ymail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a class="icon-btn" href="https://in.linkedin.com/in/ameersuhail-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        <a class="icon-btn" href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+      </span>
+    </div>
+  </div>
+</footer>
 
 <dialog id="resume-dialog" aria-labelledby="dlg-title">
   <form id="resume-form" novalidate>
-    <h3 id="dlg-title">Request my resume</h3>
-    <p>Share your details and your email app will open with a pre-filled request.</p>
-    <label for="name">Name</label>
-    <input type="text" id="name" required autocomplete="name" />
-    <label for="email">Email</label>
-    <input type="email" id="email" required autocomplete="email" />
-    <label for="position">Position</label>
-    <input type="text" id="position" required autocomplete="organization-title" />
-    <label for="company">Company</label>
-    <input type="text" id="company" required autocomplete="organization" />
+    <div class="tb-head">
+      <h3 id="dlg-title">Request my resume</h3>
+      <p>Share your details and your email app will open with a pre-filled request.</p>
+    </div>
+    <div class="tb-cells">
+      <div class="cell"><label for="name">Name</label><input type="text" id="name" required autocomplete="name" /></div>
+      <div class="cell"><label for="email">Email</label><input type="email" id="email" required autocomplete="email" /></div>
+      <div class="cell"><label for="position">Position</label><input type="text" id="position" required autocomplete="organization-title" /></div>
+      <div class="cell"><label for="company">Company</label><input type="text" id="company" required autocomplete="organization" /></div>
+    </div>
     <p class="form-error" id="form-error" role="alert"></p>
     <div class="dialog-actions">
       <button type="button" class="btn" id="close-form">Cancel</button>
-      <button type="submit" class="btn primary">Send request</button>
+      <button type="submit" class="btn btn--primary">Send request</button>
     </div>
-    <p style="margin:14px 0 0;font-size:.8rem;text-align:center">No email app? Write to <a href="mailto:ameer.suhail@ymail.com">ameer.suhail@ymail.com</a></p>
+    <p class="tb-foot">No email app? Write to <a href="mailto:ameer.suhail@ymail.com">ameer.suhail@ymail.com</a></p>
   </form>
 </dialog>
 
