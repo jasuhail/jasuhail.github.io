@@ -104,11 +104,11 @@
   [data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
 
   /* Hero: text left, the release pipeline right */
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; min-height: calc(100svh - 64px - 136px); padding: 64px 0 48px; }
+  .hero { padding: 112px 0 64px; max-width: 760px; }
   .who { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
   .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 1px solid var(--line-2); flex-shrink: 0; }
   .status { font-size: 13px; color: var(--text-2); line-height: 20px; }
-  h1 { font-size: 64px; line-height: 1.04; font-weight: 500; letter-spacing: -0.03em; margin: 0; }
+  h1 { font-size: 72px; line-height: 1.04; font-weight: 500; letter-spacing: -0.03em; margin: 0; }
   .role { margin: 16px 0 0; font-size: 19px; line-height: 28px; color: var(--text-2); max-width: 36rem; }
   .role span { display: block; color: var(--muted); font-size: 15px; line-height: 24px; margin-top: 4px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 32px; }
@@ -119,24 +119,6 @@
   .btn.primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
   .btn svg { width: 16px; height: 16px; }
   .actions .icon-btn { width: 44px; height: 44px; border-radius: 10px; }
-
-  /* The moment: a release pipeline card built from the stages in the record */
-  .pipe { background: var(--card); border: 1px solid var(--line-2); border-radius: 16px; padding: 8px; }
-  [data-theme="light"] .pipe { box-shadow: 0 8px 24px rgb(0 0 0 / .06); }
-  .pipe-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 12px 16px; }
-  .pipe-head b { font-weight: 500; font-size: 14px; }
-  .pipe-head span { font-size: 12px; color: var(--muted); }
-  .stages { list-style: none; margin: 0; padding: 0; background: var(--deep); border-radius: 8px; border: 1px solid var(--line); }
-  .stage { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; position: relative; }
-  .stage + .stage { border-top: 1px solid var(--line); }
-  .stage .t { font-size: 14px; }
-  .stage .t small { display: block; font-size: 12px; color: var(--muted); line-height: 16px; }
-  .stage .r { font-size: 12px; color: var(--muted); }
-  .mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
-  .mark svg { width: 12px; height: 12px; }
-  .stage.gate { background: var(--raised); }
-  .stage.gate .r { color: var(--accent-ink); }
-  .pipe-foot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 12px 8px; font-size: 12px; color: var(--muted); }
 
   /* Figures under the hero */
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -226,7 +208,7 @@
   [data-theme="light"] .form-error { color: #dc2626; }
 
   @media (max-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; min-height: 0; padding-top: 48px; }
+    .hero { padding: 64px 0 48px; }
     .sec-head, .split, .job { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .strengths { columns: 2; }
     .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -240,8 +222,6 @@
     h1 { font-size: 40px; }
     .role { font-size: 17px; line-height: 26px; }
     .strengths { columns: 1; }
-    .stage { padding: 8px 12px; }
-    .stage .t small { display: none; }
     .rows li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .rows .meta { text-align: left; white-space: normal; }
     section { padding-top: 64px; }
@@ -280,20 +260,6 @@
           <a class="icon-btn" href="https://github.com/jasuhail" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
         </div>
       </div>
-      <figure class="pipe" aria-label="The release pipeline I build, stage by stage" style="margin:0">
-        <div class="pipe-head"><b>Release pipeline</b><span>Approval-gated, Azure DevOps</span></div>
-        <ol class="stages">
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">Build<small>Code and container image</small></span><span class="r">Passed</span></li>
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">Fortify<small>SAST</small></span><span class="r">Passed</span></li>
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">JFrog Xray<small>SCA and image scan</small></span><span class="r">Passed</span></li>
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">tfsec and secret scan<small>Terraform and repo checks</small></span><span class="r">Passed</span></li>
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">Terraform plan<small>Reusable modules</small></span><span class="r">Passed</span></li>
-          <li class="stage gate"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">Approval gate<small>Security and release sign-off</small></span><span class="r">Approved</span></li>
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">Terraform apply<small>Azure landing zone</small></span><span class="r">Passed</span></li>
-          <li class="stage"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span><span class="t">Deploy to AKS<small>Argo CD, Kustomize</small></span><span class="r">Passed</span></li>
-        </ol>
-        <figcaption class="pipe-foot"><span>The stages I set up for application teams</span><span class="num">8 of 8</span></figcaption>
-      </figure>
     </div>
 
     <div class="stats" aria-label="Highlights">
